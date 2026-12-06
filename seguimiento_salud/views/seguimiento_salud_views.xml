@@ -1,0 +1,1190 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <record id="seguimiento_salud_informe_search_view" model="ir.ui.view">
+        <field name="name">seguimiento.salud.informe.search</field>
+        <field name="model">seguimiento.salud.informe</field>
+        <field name="arch" type="xml">
+            <search string="Búsqueda de indicador vs periodo">
+                <field name="anio" string="Año"/>
+                <field name="entidad_id" string="Lugar de trabajo"/>
+                <field name="state" string="Estado"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter string="Año" name="group_by_anio" context="{'group_by':'anio'}"/>
+                    <filter string="Lugar de trabajo" name="group_by_entidad_id" context="{'group_by':'entidad_id'}"/>
+                    <filter string="Estado" name="group_by_state" context="{'group_by':'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="seguimiento_salud_reporte_search_view" model="ir.ui.view">
+        <field name="name">informe.detalle.search</field>
+        <field name="model">informe.detalle</field>
+        <field name="arch" type="xml">
+            <search string="Búsqueda de indicador vs periodo">
+                <field name="anio" string="Año"/>
+                <field name="entidad_id" string="Lugar de trabajo"/>
+                <field name="state" string="Estado"/>
+                <field name="tipo" string="Tipo"/>
+                <separator/>
+                <filter string="Estados Prepatológicos" name="prepatologicos" domain="[('tipo', '=', 'prepatologicos')]" />
+                <filter string="Enfermedades en General" name="general" domain="[('tipo', '=', 'general')]" />
+                <filter string="Emergencia sanitaria" name="emergencia_sanitaria" domain="[('tipo', '=', 'emergencia_sanitaria')]" />
+                <filter string="Enfermedades profesional" name="enfermedad_profesional" domain="[('tipo', 'in', ['grupo_1','grupo_2','grupo_3','grupo_4','grupo_5','grupo_6'])]" />
+                <separator/>
+
+                <group expand="0" string="Group By">
+                    <filter string="Año" name="group_by_anio" context="{'group_by':'anio'}"/>
+                    <filter string="Lugar de trabajo" name="group_by_entidad_id" context="{'group_by':'entidad_id'}"/>
+                    <filter string="Estado" name="group_by_state" context="{'group_by':'state'}"/>
+                    <filter string="Tipo" name="group_by_tipo" context="{'group_by':'tipo'}"/>
+                    <filter string="Estado prepatogénico" name="group_by_motivo_id" context="{'group_by':'motivo_id'}"/>
+                    <filter string="Actividad economica CIIU" name="group_by_actividad_economica_ciiu" context="{'group_by':'actividad_economica_ciiu'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="seguimiento_salud_data_search_view" model="ir.ui.view">
+        <field name="name">seguimiento.salud.data.search</field>
+        <field name="model">seguimiento.salud.data</field>
+        <field name="arch" type="xml">
+            <search>
+                <group expand="0" string="Group By">
+                    <filter string="Tipo" name="group_by_tipo" context="{'group_by':'tipo'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="seguimiento_salud_medico_tree_view" model="ir.ui.view">
+        <field name="name">seguimiento.salud.medico.tree</field>
+        <field name="model">seguimiento.salud.medico</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="nombre"/>
+                <field name="medico_cmp"/>
+                <field name="medico_rne"/>
+                <field name="medico_rnm"/>
+                <field name="especialidad"/>
+                <field name="maetria"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="seguimiento_salud_servicio_sst_tree_view" model="ir.ui.view">
+        <field name="name">seguimiento.salud.servicio.sst.tree</field>
+        <field name="model">seguimiento.salud.servicio.sst</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="entidad_id"/>
+                <field name="anio"/>
+                <field name="tiene_sst"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="seguimiento_salud_factores_riesgos_psicosociales_tree_view" model="ir.ui.view">
+        <field name="name">seguimiento.salud.factores.riesgos.psicosociales.tree</field>
+        <field name="model">seguimiento.salud.factores.riesgos.psicosociales</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="entidad_id"/>
+                <field name="anio"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="seguimiento_salud_data_tree_view" model="ir.ui.view">
+        <field name="name">seguimiento.salud.data.tree</field>
+        <field name="model">seguimiento.salud.data</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="codigo"/>
+                <field name="nombre"/>
+                <field name="tipo"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="seguimiento_salud_informe_tree_view" model="ir.ui.view">
+        <field name="name">seguimiento.salud.informe.tree</field>
+        <field name="model">seguimiento.salud.informe</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="anio"/>
+                <field name="entidad_id"/>
+                <field name="entidad_ruc"/>
+                <field name="entidad_ciiu"/>
+                <field name="actividad_economica_ciiu"/>
+                <field name="state"/>
+                <field name="write_date" string="Fecha Hora - Actualización"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="seguimiento_salud_reporte_tree_view" model="ir.ui.view">
+        <field name="name">informe.detalle.tree</field>
+        <field name="model">informe.detalle</field>
+        <field name="arch" type="xml">
+            <tree create="0" edit="0" delete="0">
+                <field name="anio"/>
+                <field name="entidad_id"/>
+                <field name="medico_id"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="seguimiento_salud_medico_form_view" model="ir.ui.view">
+        <field name="name">seguimiento.salud.medico.form</field>
+        <field name="model">seguimiento.salud.medico</field>
+        <field name="arch" type="xml">
+            <form string="medico" name="form">
+                <field name="is_found" invisible="1"/>
+                <sheet>
+                    <h1>MEDICO CIRUJANO/PROFESIONAL DE LA SALUD</h1>
+                    <group>
+                        <group>
+                            <field name="medico_cmp"/>
+                            <field name="tipo_documento" required="1"/>
+                            <field name="nro_documento" required="1"/>
+                            <field name="nombre" attrs="{'readonly': [('is_found', '=', True)], 'required': [('is_found', '=', False)]}" force_save="1"/>
+                            <field name="medico_rne"/>
+                            <field name="medico_rnm"/>
+                        </group>
+                        <group>
+                            <field name="tiene_especialidad"/>
+                            <field name="especialidad" attrs="{'invisible': [('tiene_especialidad', '=', False)], 'required': [('tiene_especialidad', '=', True)]}"/>
+                            <field name="tiene_maestria"/>
+                            <field name="maetria" attrs="{'invisible': [('tiene_maestria', '=', False)], 'required': [('tiene_maestria', '=', True)]}"/>
+                            <field name="tiene_otros_estudios"/>
+                            <field name="otros_estudios" attrs="{'invisible': [('tiene_otros_estudios', '=', False)], 'required': [('tiene_otros_estudios', '=', True)]}"/>
+                            <field name="user_id" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+
+                <div class="oe_chatter" groups="seguimiento_salud.group_seguimiento_salud_digeresa,seguimiento_salud.group_seguimiento_salud_diresa,seguimiento_salud.group_seguimiento_salud_manager">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="seguimiento_salud_servicio_sst_form_view" model="ir.ui.view">
+        <field name="name">seguimiento.salud.servicio.sst.form</field>
+        <field name="model">seguimiento.salud.servicio.sst</field>
+        <field name="arch" type="xml">
+            <form string="Servicio SST" name="form" duplicate="0">
+                <sheet>
+                    <h1>Servicio de Seguridad y Salud en el trabajo</h1>
+                    <group>
+                        <group>
+                            <field name="anio"/>
+                        </group>
+                        <group>
+                            <field name="tiene_sst"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Funciones">
+                            <table class="table">
+                                <tbody>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <label for="identificacion_evaluacion" string="Identificación y evaluación de los riesgos."></label>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="identificacion_evaluacion"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <label for="vigilancia_factores" string="Vigilancia de los factores del medio ambiente de trabajo, incluidas las instalaciones sanitarias, comedores y alojamientos, cuando estas facilidades sean proporcionadas por el empleador. "/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="vigilancia_factores"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <label for="asesoramiento_planificacion" string="Asesoramiento sobre la planificación y la organización del trabajo, incluido el diseño de los lugares de trabajo, sobre la selección, el mantenimiento y el estado de la maquinaria y de los equipos y sobre las sustancias utilizadas en el trabajo. "/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="asesoramiento_planificacion"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <label for="participacion_desarrollo" string="Participación en el desarrollo de programas para el mejoramiento de las prácticas de trabajo, así como en las pruebas y la evaluación de nuevos equipos, en relación con la salud. "/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="participacion_desarrollo"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <label for="asesoramiento_materia_salud" string="Asesoramiento en materia de salud, de seguridad e higiene en el trabajo y de ergonomía, así como en materia de equipos de protección individual y colectiva. "/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="asesoramiento_materia_salud"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <label for="vigilacia_salud" string="Vigilancia de la salud de los trabajadores en relación con el trabajo."/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="vigilacia_salud"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <label for="fomento_adaptacion" string="Fomento de la adaptación del trabajo a los trabajadores."/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="fomento_adaptacion"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <label for="asistencia_pro_adopcion" string="Asistencia en pro de la adopción de medidas de rehabilitación profesional. "/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="asistencia_pro_adopcion"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <label for="colaboracion_difusion" string="Colaboración en la difusión de informaciones, en la formación y educación en materia de salud e higiene en el trabajo y de ergonomía."/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="colaboracion_difusion"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <label for="organizacion_primeros_auxilios" string="Organización de los primeros auxilios y de la atención de urgencia. "/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="organizacion_primeros_auxilios"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </page>
+
+                        <page string="Integrantes">
+                            <table class="table">
+                                <tbody>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <label for="es_medico" string="Medico"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="es_medico"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="cantidad_medico" attrs="{'invisible': [('es_medico', '=', False)]}"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <label for="es_licenciado_enfermeria" string="Lic. de enfermería"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="es_licenciado_enfermeria"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="cantidad_licenciados_enfermeria" attrs="{'invisible': [('es_licenciado_enfermeria', '=', False)]}"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <label for="es_licenciado_psicologia" string="Lic de psicología"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="es_licenciado_psicologia"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="cantidad_licenciados_psicologia" attrs="{'invisible': [('es_licenciado_psicologia', '=', False)]}"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <label for="es_ingeniero" string="Ingeniero"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="es_ingeniero"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="cantidad_ingeniero" attrs="{'invisible': [('es_ingeniero', '=', False)]}"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <label for="es_otro_profesional" string="Otro profesional"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="es_otro_profesional"/>
+                                        </td>
+                                        <td></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <field name="otro_profesional_ids" attrs="{'invisible': [('es_otro_profesional', '=', False)]}">
+                                <tree editable="bottom">
+                                    <field name="nombre_profesion"/>
+                                    <field name="cantidad"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+
+                <div class="oe_chatter" groups="seguimiento_salud.group_seguimiento_salud_digeresa,seguimiento_salud.group_seguimiento_salud_diresa,seguimiento_salud.group_seguimiento_salud_manager">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="seguimiento_salud_factores_riesgos_psicosociales_form_view" model="ir.ui.view">
+        <field name="name">seguimiento.salud.factores.riesgos.psicosociales.form</field>
+        <field name="model">seguimiento.salud.factores.riesgos.psicosociales</field>
+        <field name="arch" type="xml">
+            <form string="Factores de Riesgos Psicosociales" name="form">
+                <sheet>
+                    <h1>Factores de Riesgos Psicosociales</h1>
+                    <group>
+                        <group>
+                            <field name="anio"/>
+                        </group>
+                        <group>
+                            <field name="nota"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Funciones">
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <td rowspan="2" style="text-align: center; vertical-align: middle;">DIMENSIONES</td>
+                                        <td colspan="3" style="text-align: center; vertical-align: middle;">Frecuencia Absoluta</td>
+                                        <td colspan="3" style="text-align: center; vertical-align: middle;">Frecuencia Relativa (%)</td>
+                                    </tr>
+                                    <tr class="text-center">
+                                        <td style="background-color: green; color: black;">Riesgo Bajo</td>
+                                        <td style="background-color: yellow; color: black;">Riesgo Medio</td>
+                                        <td style="background-color: red; color: black;">Riesgo Alto</td>
+                                        <td style="background-color: green; color: black;">Riesgo Bajo</td>
+                                        <td style="background-color: yellow; color: black;">Riesgo Medio</td>
+                                        <td style="background-color: red; color: black;">Riesgo Alto</td>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <label for="contenido_tarea_frec_absoluta_bajo" string="Contenido de la tarea"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="contenido_tarea_frec_absoluta_bajo"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="contenido_tarea_frec_absoluta_medio"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="contenido_tarea_frec_absoluta_alto"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="contenido_tarea_frec_relativa_bajo"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="contenido_tarea_frec_relativa_medio"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="contenido_tarea_frec_relativa_alto"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <label for="carga_trabajo_frec_absoluta_bajo" string="Carga de trabajo"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="carga_trabajo_frec_absoluta_bajo"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="carga_trabajo_frec_absoluta_medio"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="carga_trabajo_frec_absoluta_alto"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="carga_trabajo_frec_relativa_bajo"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="carga_trabajo_frec_relativa_medio"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="carga_trabajo_frec_relativa_alto"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <label for="jornada_trabajo_frec_absoluta_bajo" string="Jornada del Trabajo"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="jornada_trabajo_frec_absoluta_bajo"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="jornada_trabajo_frec_absoluta_medio"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="jornada_trabajo_frec_absoluta_alto"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="jornada_trabajo_frec_relativa_bajo"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="jornada_trabajo_frec_relativa_medio"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="jornada_trabajo_frec_relativa_alto"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <label for="soporte_apoyo_frec_absoluta_bajo" string="Soporte y Apoyo"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="soporte_apoyo_frec_absoluta_bajo"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="soporte_apoyo_frec_absoluta_medio"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="soporte_apoyo_frec_absoluta_alto"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="soporte_apoyo_frec_relativa_bajo"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="soporte_apoyo_frec_relativa_medio"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="soporte_apoyo_frec_relativa_alto"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <label for="condiciones_trabajo_frec_absoluta_bajo" string="Condiciones de Trabajo"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="condiciones_trabajo_frec_absoluta_bajo"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="condiciones_trabajo_frec_absoluta_medio"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="condiciones_trabajo_frec_absoluta_alto"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="condiciones_trabajo_frec_relativa_bajo"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="condiciones_trabajo_frec_relativa_medio"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="condiciones_trabajo_frec_relativa_alto"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <label for="liderazgo_frec_absoluta_bajo" string="Liderazgo"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="liderazgo_frec_absoluta_bajo"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="liderazgo_frec_absoluta_medio"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="liderazgo_frec_absoluta_alto"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="liderazgo_frec_relativa_bajo"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="liderazgo_frec_relativa_medio"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="liderazgo_frec_relativa_alto"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <label for="organizacion_trabajo_frec_absoluta_bajo" string="Organización del Trabajo"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="organizacion_trabajo_frec_absoluta_bajo"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="organizacion_trabajo_frec_absoluta_medio"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="organizacion_trabajo_frec_absoluta_alto"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="organizacion_trabajo_frec_relativa_bajo"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="organizacion_trabajo_frec_relativa_medio"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="organizacion_trabajo_frec_relativa_alto"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <label for="igualdad_frec_absoluta_bajo" string="Igualdad"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="igualdad_frec_absoluta_bajo"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="igualdad_frec_absoluta_medio"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="igualdad_frec_absoluta_alto"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="igualdad_frec_relativa_bajo"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="igualdad_frec_relativa_medio"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="igualdad_frec_relativa_alto"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <label for="relaciones_interpersonales_frec_absoluta_bajo" string="Relaciones Interpersonales"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="relaciones_interpersonales_frec_absoluta_bajo"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="relaciones_interpersonales_frec_absoluta_medio"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="relaciones_interpersonales_frec_absoluta_alto"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="relaciones_interpersonales_frec_relativa_bajo"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="relaciones_interpersonales_frec_relativa_medio"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="relaciones_interpersonales_frec_relativa_alto"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <label for="desarrollo_competencias_frec_absoluta_bajo" string="Desarrollo de Competencias"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="desarrollo_competencias_frec_absoluta_bajo"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="desarrollo_competencias_frec_absoluta_medio"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="desarrollo_competencias_frec_absoluta_alto"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="desarrollo_competencias_frec_relativa_bajo"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="desarrollo_competencias_frec_relativa_medio"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="desarrollo_competencias_frec_relativa_alto"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <label for="estabilidad_laboral_frec_absoluta_bajo" string="Estabilidad laboral"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="estabilidad_laboral_frec_absoluta_bajo"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="estabilidad_laboral_frec_absoluta_medio"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="estabilidad_laboral_frec_absoluta_alto"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="estabilidad_laboral_frec_relativa_bajo"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="estabilidad_laboral_frec_relativa_medio"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="estabilidad_laboral_frec_relativa_alto"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <label for="reconocimiento_frec_absoluta_bajo" string="Reconocimiento"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="reconocimiento_frec_absoluta_bajo"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="reconocimiento_frec_absoluta_medio"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="reconocimiento_frec_absoluta_alto"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="reconocimiento_frec_relativa_bajo"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="reconocimiento_frec_relativa_medio"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="reconocimiento_frec_relativa_alto"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <label for="equilibrio_laboral_familiar_frec_absoluta_bajo" string="Equilibrio laboral/familiar"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="equilibrio_laboral_familiar_frec_absoluta_bajo"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="equilibrio_laboral_familiar_frec_absoluta_medio"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="equilibrio_laboral_familiar_frec_absoluta_alto"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="equilibrio_laboral_familiar_frec_relativa_bajo"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="equilibrio_laboral_familiar_frec_relativa_medio"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="equilibrio_laboral_familiar_frec_relativa_alto"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </page>
+                    </notebook>
+                </sheet>
+
+                <div class="oe_chatter" groups="seguimiento_salud.group_seguimiento_salud_digeresa,seguimiento_salud.group_seguimiento_salud_diresa,seguimiento_salud.group_seguimiento_salud_manager">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="seguimiento_salud_informe_form_view" model="ir.ui.view">
+        <field name="name">seguimiento.salud.informe.form</field>
+        <field name="model">seguimiento.salud.informe</field>
+        <field name="arch" type="xml">
+            <form string="Informe" name="form">
+                <header>
+                    <button name="accion_enviar" string="Enviar" type="object" states="pendiente,observado" groups="seguimiento_salud.group_seguimiento_salud_ejecutor,seguimiento_salud.group_seguimiento_salud_manager" confirm="La información registrada será enviada al Ministerio de Salud, RECUERDE QUE ESTA ACCIÓN ES IRREVERSIBLE. ¿Está seguro que desea continuar?"/>
+                    <button name="accion_observar" string="Observar" type="object" attrs="{'invisible': [('mostrar_botones_diresa', '=', False)]}"/>
+                    <button name="action_pendiente" string="Devolver" type="object" attrs="{'invisible': [('state', '!=', 'recibido')]}" groups="seguimiento_salud.group_seguimiento_salud_manager" confirm="Usted está a punto de devolver EL INFORME DE SALUD OCUPACIONAL ¿Está seguro?"/>
+                    <button name="accion_recibir" string="Recibir" type="object" attrs="{'invisible': [('mostrar_botones_diresa', '=', False)]}"/>
+                    <button name="action_print" string="DESCARGAR CONSTANCIA" type="object" attrs="{'invisible': [('state', '!=', 'recibido')]}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pendiente,recibido"/>
+                </header>
+                <field name="observacion_is_readonly" invisible="1"/>
+                <field name="conclusiones_recomendaciones_is_readonly" invisible="1"/>
+                <field name="was_observed" invisible="1"/>
+                <field name="observacion_is_hide" invisible="1"/>
+                <field name="is_without_eval" invisible="1"/>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button"
+                                type="object"
+                                name="action_descargar_informe"
+                                groups="seguimiento_salud.group_seguimiento_salud_ejecutor,base.group_system"
+                                icon="fa-file-excel-o">
+                            <div class="o_stat_info">
+                                <span>Descargar Excel</span>
+                            </div>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="nro_expediente"
+                                   attrs="{'readonly': [('state', '!=', 'enviado')], 'invisible': [('is_without_eval', '=', True)]}"/>
+                        </group>
+                    </group>
+                    <h1>Informe <field name="name" force_save="1"/>
+                    </h1>
+                    <group>
+                        <group>
+                            <field name="medico_id" groups="!seguimiento_salud.group_seguimiento_salud_diresa"/>
+                            <field name="anio" readonly="1" force_save="1"/>
+                            <field name="mostrar_botones_diresa" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Demográficas y epidemiológicas">
+                            <table class="table">
+                                <tbody>
+                                    <tr>
+                                        <td rowspan="2" style="text-align: center; vertical-align: middle;">
+                                            <b>Cantidad de trabajadores</b>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <b>Masculino</b>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <b>Femenino</b>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <b>Total</b>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="cant_trab_masc"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="cant_trab_fem"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="cant_trab_total"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <b>Cantidad trabajadores evaluados</b>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="cant_trab_eval_masc"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="cant_trab_eval_fem"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="cant_trab_eval_total"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td rowspan="2" style="text-align: center; vertical-align: middle;">
+                                            <b>Aptitud</b>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <b>Aptos</b>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <b>Apto con restricciones</b>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <b>No aptos</b>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="cant_trab_aptos"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="cant_trab_aptos_con_rest"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="cant_trab_no_aptos"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td rowspan="2" style="text-align: center; vertical-align: middle;">
+                                            <b>Tipo de EMO</b>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <b>Ingreso</b>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <b>Periodico</b>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <b>Retiro</b>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="cant_trab_emo_ingreso"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="cant_trab_emo_periodico"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="cant_trab_emo_retiro"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div attrs="{'invisible': [('state', '!=', 'recibido')]}" class="text-center">
+                                <span style="padding: 5px; background-color: red; color: white;">SU INFORME HA SIDO "RECIBIDO" POR EL MINISTERIO DE SALUD</span>
+                            </div>
+                        </page>
+                        <page string="Estados prepatológicos">
+                            <div>
+                                <field name="detalle_prepatologico_ids">
+                                    <tree create="0" delete="0" editable="bottom">
+                                        <field name="motivo_id" readonly="1" force_save="1" string="Rango de edades según género"/>
+                                        <field name="m_14_17" sum="total_m_14_17"/>
+                                        <field name="f_14_17" sum="total_f_14_17"/>
+                                        <field name="m_18_25" sum="total_m_18_25"/>
+                                        <field name="f_18_25" sum="total_f_18_25"/>
+                                        <field name="m_30_59" sum="total_m_30_59"/>
+                                        <field name="f_30_59" sum="total_f_30_59"/>
+                                        <field name="m_60" sum="total_m_60"/>
+                                        <field name="f_60" sum="total_f_60"/>
+                                        <field name="total" sum="total"/>
+                                    </tree>
+                                </field>
+                            </div>
+                        </page>
+                        <page string="Enfermedades en general">
+                            <div>
+                                <field name="detalle_enfermedad_general_ids">
+                                    <tree create="0" delete="0" editable="bottom">
+                                        <field name="motivo_id" readonly="1" force_save="1" string="Rango de edades según género"/>
+                                        <field name="m_14_17" sum="total_m_14_17"/>
+                                        <field name="f_14_17" sum="total_f_14_17"/>
+                                        <field name="m_18_25" sum="total_m_18_25"/>
+                                        <field name="f_18_25" sum="total_f_18_25"/>
+                                        <field name="m_30_59" sum="total_m_30_59"/>
+                                        <field name="f_30_59" sum="total_f_30_59"/>
+                                        <field name="m_60" sum="total_m_60"/>
+                                        <field name="f_60" sum="total_f_60"/>
+                                        <field name="total" sum="total"/>
+                                    </tree>
+                                </field>
+                            </div>
+                        </page>
+                        <page string="Posibles Enfermedades profesionales">
+                            <group attrs="{'invisible': [('id', '=', False)]}">
+                                <group>
+                                    <field name="grupos"/>
+                                    <field name="id" invisible="1"/>
+                                </group>
+                                <group>
+                                    <button name="aplicar_filtro" string="Aplicar filtro" type="object" />
+                                </group>
+                            </group>
+                            <div>
+                                <field name="detalle_enfermedad_profesional_ids">
+                                    <tree create="0" delete="0" editable="bottom">
+                                        <field name="tipo" readonly="1" force_save="1"/>
+                                        <field name="motivo_id" readonly="1" force_save="1" string="Rango de edades según género"/>
+                                        <field name="casos_expuestos" sum="total_casos_expuestos"/>
+                                        <field name="m_14_17" sum="total_m_14_17"/>
+                                        <field name="f_14_17" sum="total_f_14_17"/>
+                                        <field name="m_18_25" sum="total_m_18_25"/>
+                                        <field name="f_18_25" sum="total_f_18_25"/>
+                                        <field name="m_30_59" sum="total_m_30_59"/>
+                                        <field name="f_30_59" sum="total_f_30_59"/>
+                                        <field name="m_60" sum="total_m_60"/>
+                                        <field name="f_60" sum="total_f_60"/>
+                                        <field name="total" sum="total"/>
+                                    </tree>
+                                </field>
+                            </div>
+                        </page>
+                        <page string="Enfermedades en caso de emergencia sanitaria">
+                            <div>
+                                <field name="detalle_emergencia_sanitaria_ids">
+                                    <tree create="0" delete="0" editable="bottom">
+                                        <field name="motivo_id" readonly="1" force_save="1" string="Rango de edades según género"/>
+                                        <field name="m_14_17" sum="total_m_14_17"/>
+                                        <field name="f_14_17" sum="total_f_14_17"/>
+                                        <field name="m_18_25" sum="total_m_18_25"/>
+                                        <field name="f_18_25" sum="total_f_18_25"/>
+                                        <field name="m_30_59" sum="total_m_30_59"/>
+                                        <field name="f_30_59" sum="total_f_30_59"/>
+                                        <field name="m_60" sum="total_m_60"/>
+                                        <field name="f_60" sum="total_f_60"/>
+                                        <field name="total" sum="total"/>
+                                    </tree>
+                                </field>
+                            </div>
+                        </page>
+                        <page string="Conclusiones">
+                            <field name="conclusiones" attrs="{'readonly': [('conclusiones_recomendaciones_is_readonly', '=', True)]}" force_save="1"/>
+                        </page>
+                        <page string="Recomendaciones">
+                            <field name="recomendaciones" attrs="{'readonly': [('conclusiones_recomendaciones_is_readonly', '=', True)]}" force_save="1"/>
+                        </page>
+                    </notebook>
+
+                    <separator string="Observación" attrs="{'invisible': [('observacion_is_hide', '=', True)]}"/>
+                    <div states="observado" attrs="{'invisible': [('observacion_is_hide', '=', True)]}">
+                        <field name="observacion" attrs="{'readonly': [('observacion_is_readonly', '=', True)], 'invisible': [('observacion_is_hide', '=', True)]}" force_save="1"/>
+                    </div>
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+    <record id="seguimiento_salud_data_form_view" model="ir.ui.view">
+        <field name="name">seguimiento.salud.data.form</field>
+        <field name="model">seguimiento.salud.data</field>
+        <field name="arch" type="xml">
+            <form name="seguimiento_salud_data">
+                <sheet>
+                    <group>
+                        <field name="codigo"/>
+                        <field name="nombre"/>
+                        <field name="tipo"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="informe_detalle_form_view" model="ir.ui.view">
+        <field name="name">informe.detalle.form</field>
+        <field name="model">informe.detalle</field>
+        <field name="arch" type="xml">
+            <form name="informe_detalle">
+                <sheet>
+                    <group>
+                        <field name="motivo_id"/>
+                        <field name="casos_expuestos"/>
+                    </group>
+                    <div>
+                        <table class="table" align="center" style="margin: 0px auto;">
+                            <thead>
+                                <tr>
+                                    <th style="text-align: center; vertical-align: middle;">RANGO DE EDAD</th>
+                                    <th style="text-align: center; vertical-align: middle;">MASCULINO</th>
+                                    <th style="text-align: center; vertical-align: middle;">FEMENINO</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="text-align: center; vertical-align: middle;">
+                                        <b>(14-17)</b>
+                                    </td>
+                                    <td style="text-align: center; vertical-align: middle;">
+                                        <field name="m_14_17" readonly="1"/>
+                                    </td>
+                                    <td style="text-align: center; vertical-align: middle;">
+                                        <field name="f_14_17" readonly="1"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: center; vertical-align: middle;">
+                                        <b>(18-29)</b>
+                                    </td>
+                                    <td style="text-align: center; vertical-align: middle;">
+                                        <field name="m_18_25" readonly="1"/>
+                                    </td>
+                                    <td style="text-align: center; vertical-align: middle;">
+                                        <field name="f_18_25" readonly="1"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: center; vertical-align: middle;">
+                                        <b>(30-59)</b>
+                                    </td>
+                                    <td style="text-align: center; vertical-align: middle;">
+                                        <field name="m_30_59" readonly="1"/>
+                                    </td>
+                                    <td style="text-align: center; vertical-align: middle;">
+                                        <field name="f_30_59" readonly="1"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: center; vertical-align: middle;">
+                                        <b>(60+)</b>
+                                    </td>
+                                    <td style="text-align: center; vertical-align: middle;">
+                                        <field name="m_60" readonly="1"/>
+                                    </td>
+                                    <td style="text-align: center; vertical-align: middle;">
+                                        <field name="f_60" readonly="1"/>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td style="text-align: center; vertical-align: middle;">
+                                        <b>TOTAL DETECTADOS</b>
+                                    </td>
+                                    <td style="text-align: center; vertical-align: middle;" colspan="2">
+                                        <field name="total" readonly="1"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_informe_detalle_pivot" model="ir.ui.view">
+        <field name="name">informe.detalle.pivot</field>
+        <field name="model">informe.detalle</field>
+        <field name="arch" type="xml">
+            <pivot string="Detalle" sample="1">
+                <field name="anio" type="row"/>
+                <field name="entidad_id" type="row"/>
+                <field name="tipo" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_informe_detalle_graph" model="ir.ui.view">
+        <field name="name">informe.detalle.graph</field>
+        <field name="model">informe.detalle</field>
+        <field name="arch" type="xml">
+            <graph string="Detalle" sample="1">
+                <field name="casos_detectados" invisible="1"/>
+                <field name="total" type="measure"/>
+                <field name="actividad_economica_ciiu" />
+                <field name="motivo_id" type='col'/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="seguimiento_salud_informe_view_graph" model="ir.ui.view">
+        <field name="name">seguimiento.salud.informe.view.graph</field>
+        <field name="model">seguimiento.salud.informe</field>
+        <field name="arch" type="xml">
+            <graph string="Informe" sample="1">
+            </graph>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="seguimiento_salud_medico_action">
+        <field name="name">MEDICO CIRUJANO/PROFESIONAL DE LA SALUD</field>
+        <field name="res_model">seguimiento.salud.medico</field>
+        <field name="view_mode">tree,form</field>
+        <field name="limit">25</field>
+        <field name="view_id" ref="seguimiento_salud_medico_tree_view"/>
+    </record>
+
+    <record model="ir.actions.act_window" id="seguimiento_salud_servicio_sst_action">
+        <field name="name">Servicio SST</field>
+        <field name="res_model">seguimiento.salud.servicio.sst</field>
+        <field name="view_mode">tree,form</field>
+        <field name="limit">25</field>
+        <field name="view_id" ref="seguimiento_salud_servicio_sst_tree_view"/>
+    </record>
+
+    <record model="ir.actions.act_window" id="seguimiento_salud_factores_riesgos_psicosociales_action">
+        <field name="name">Factores de Riesgos Psicosociales</field>
+        <field name="res_model">seguimiento.salud.factores.riesgos.psicosociales</field>
+        <field name="view_mode">tree,form</field>
+        <field name="limit">25</field>
+        <field name="view_id" ref="seguimiento_salud_factores_riesgos_psicosociales_tree_view"/>
+    </record>
+
+    <record model="ir.actions.act_window" id="seguimiento_salud_informe_action">
+        <field name="name">Informe</field>
+        <field name="res_model">seguimiento.salud.informe</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_group_by_anio': 1,'search_default_group_by_entidad_id': 1,'search_default_group_by_state': 1}</field>
+        <field name="view_id" ref="seguimiento_salud_informe_tree_view"/>
+        <field name="search_view_id" ref="seguimiento_salud_informe_search_view"/>
+    </record>
+
+    <record model="ir.actions.act_window" id="seguimiento_salud_reporte_action">
+        <field name="name">Reporte</field>
+        <field name="res_model">informe.detalle</field>
+        <field name="view_mode">tree,pivot,graph</field>
+        <field name="context">{'search_default_group_by_anio': 1,'search_default_group_by_entidad_id': 1,'search_default_group_by_state': 1}</field>
+        <field name="view_id" ref="seguimiento_salud_reporte_tree_view"/>
+        <field name="search_view_id" ref="seguimiento_salud_reporte_search_view"/>
+    </record>
+
+    <record model="ir.actions.act_window" id="seguimiento_salud_indicador_04_action">
+        <field name="name">Indicador 04</field>
+        <field name="res_model">informe.detalle</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="context">{'search_default_group_by_anio': 1,'search_default_group_by_entidad_id': 1}</field>
+        <field name="view_id" ref="view_informe_detalle_graph"/>
+        <field name="search_view_id" ref="seguimiento_salud_reporte_search_view"/>
+    </record>
+
+    <record id="seguimiento_salud_informe_view_action" model="ir.actions.act_window">
+        <field name="name">Demográficas y epidemiológicas</field>
+        <field name="res_model">seguimiento.salud.informe</field>
+        <field name="view_mode">graph</field>
+        <field name="context">{'search_default_group_by_anio': 1,'search_default_group_by_entidad_id': 1,'search_default_group_by_state': 1}</field>
+        <field name="view_id" ref="seguimiento_salud_informe_view_graph"/>
+        <field name="search_view_id" ref="seguimiento_salud_informe_search_view"/>
+    </record>
+
+    <record model="ir.actions.act_window" id="seguimiento_salud_data_action">
+        <field name="name">Catálogo</field>
+        <field name="res_model">seguimiento.salud.data</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('tipo', '!=', 'accidentes_trabajos')]</field>
+        <field name="context">{'search_default_group_by_tipo': 1}</field>
+        <field name="search_view_id" ref="seguimiento_salud_data_search_view"/>
+        <field name="view_id" ref="seguimiento_salud_data_tree_view"/>
+    </record>
+
+
+    <!-- ==== MENU DE APLICACION (SUPERIOR) === -->
+    <menuitem id="menu_seguimiento_salud" name="SEGUIMIENTO DE SALUD"/>
+    <menuitem id="seguimiento_salud_medico_menu" name="MEDICO CIRUJANO/PROFESIONAL DE LA SALUD" action="seguimiento_salud.seguimiento_salud_medico_action" parent="menu_seguimiento_salud" sequence="2"
+        groups="seguimiento_salud.group_seguimiento_salud_manager,seguimiento_salud.group_seguimiento_salud_ejecutor,base.group_system"/>
+    <menuitem id="menu_seguimiento_salud_servicio_sst" name="SERVICIO SST" action="seguimiento_salud.seguimiento_salud_servicio_sst_action" parent="menu_seguimiento_salud" sequence="3"/>
+    <menuitem id="menu_seguimiento_salud_factores_riesgos_psicosociales" name="FACTORES DE RIESGOS PSICOSOCIALES" action="seguimiento_salud.seguimiento_salud_factores_riesgos_psicosociales_action" parent="menu_seguimiento_salud" sequence="4"
+        groups="seguimiento_salud.group_seguimiento_salud_manager,seguimiento_salud.group_seguimiento_salud_ejecutor,base.group_system"/>
+    <menuitem id="menu_seguimiento_salud_informe" name="INFORME" action="seguimiento_salud.seguimiento_salud_informe_action" parent="menu_seguimiento_salud" sequence="5"/>
+    <menuitem id="menu_seguimiento_salud_reporte" name="REPORTES" parent="menu_seguimiento_salud" sequence="6" groups="seguimiento_salud.group_seguimiento_salud_manager,seguimiento_salud.group_seguimiento_salud_digeresa"/>
+    <menuitem id="reporte_indicador_04_menu" name="INDICADOR 04" action="seguimiento_salud.seguimiento_salud_indicador_04_action" parent="menu_seguimiento_salud_reporte" sequence="10"
+        groups="seguimiento_salud.group_seguimiento_salud_manager,base.group_system"/>
+    <menuitem id="reporte_demograficas_epidemiologicas_menu" name="DEMOGRÁFICAS Y EPIDEMIOLÓGICAS" action="seguimiento_salud_informe_view_action" parent="menu_seguimiento_salud_reporte" sequence="30"
+        groups="seguimiento_salud.group_seguimiento_salud_manager,base.group_system"/>
+    <menuitem id="menu_seguimiento_salud_data" name="CATÁLOGO" parent="menu_seguimiento_salud" action="seguimiento_salud.seguimiento_salud_data_action" sequence="7" groups="seguimiento_salud.group_seguimiento_salud_manager"/>
+    <menuitem id="res_users_vigilancia_menu" name="LISTA DE USUARIOS PENDIENTES" parent="menu_seguimiento_salud" groups="seguimiento_salud.group_seguimiento_salud_manager,seguimiento_salud.group_seguimiento_salud_diresa" action="res_users_vigilancia_action" sequence="8"/>
+
+    <!-- CONFIGURATION -->
+    <menuitem
+        id="seguimiento_salud_config_menu"
+        name="CONFIGURACIÓN"
+        parent="menu_seguimiento_salud"
+        sequence="25" groups="base.group_system"/>
+    <menuitem
+        id="crm_config_settings_menu"
+        name="Ajustes"
+        parent="seguimiento_salud_config_menu"
+        action="seguimiento_salud.seguimiento_salud_config_settings_action"
+        groups="base.group_system"
+        sequence="0"/>
+
+    <record model="ir.ui.menu" id="base.menu_management">
+        <field name="groups_id" eval="[(6,0,[ref('base.group_system')])]"/>
+    </record>
+
+    <record model="ir.ui.menu" id="mail.menu_root_discuss">
+        <field name="groups_id" eval="[(6,0,[ref('base.group_system')])]"/>
+    </record>
+
+</odoo>

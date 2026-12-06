@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record model="ir.module.category" id="module_seguimiento_salud">
+            <field name="name">Seguimiento de salud</field>
+            <field name="sequence">10</field>
+            <field name="visible" eval="1" />
+        </record>
+
+        <record model="res.groups" id="group_seguimiento_salud_diresa">
+            <field name="category_id" ref="seguimiento_salud.module_seguimiento_salud"/>
+            <field name="name">DIGESA</field>
+        </record>
+
+        <record model="res.groups" id="group_seguimiento_salud_ejecutor">
+            <field name="category_id" ref="seguimiento_salud.module_seguimiento_salud"/>
+            <field name="name">Ejecutor</field>
+        </record>
+
+        <record model="res.groups" id="group_seguimiento_salud_manager">
+            <field name="category_id" ref="seguimiento_salud.module_seguimiento_salud"/>
+            <field name="name">Administrador</field>
+        </record>
+
+        <record model="res.groups" id="group_seguimiento_salud_digeresa">
+            <field name="category_id" ref="seguimiento_salud.module_seguimiento_salud"/>
+            <field name="name">DIRESA/GERESA</field>
+        </record>
+
+    </data>
+
+    <data noupdate="1">
+        <record id="rule_seguimiento_salud_informe_revisor" model="ir.rule">
+            <field name="name">seguimiento salud revisor</field>
+            <field name="model_id" ref="seguimiento_salud.model_seguimiento_salud_informe" />
+            <field name="groups" eval="[(4, ref('seguimiento_salud.group_seguimiento_salud_digeresa'))]"/>
+            <field name="domain_force">[('state', '=', 'recibido')]</field>
+        </record>
+        <record id="rule_seguimiento_salud_informe_detalle_revisor" model="ir.rule">
+            <field name="name">Informe Detalle revisor</field>
+            <field name="model_id" ref="seguimiento_salud.model_informe_detalle" />
+            <field name="groups" eval="[(4, ref('seguimiento_salud.group_seguimiento_salud_digeresa'))]"/>
+            <field name="domain_force">[('state', '=', 'recibido')]</field>
+        </record>
+        <record id="rule_seguimiento_salud_informe_diresa" model="ir.rule">
+            <field name="name">seguimiento salud diresa</field>
+            <field name="model_id" ref="seguimiento_salud.model_seguimiento_salud_informe" />
+            <field name="groups" eval="[(4, ref('seguimiento_salud.group_seguimiento_salud_diresa'))]"/>
+            <field name="domain_force">[('state', 'in', ['enviado', 'observado', 'recibido'])]</field>
+        </record>
+
+        <record id="rule_seguimiento_salud_informe_ejecutor" model="ir.rule">
+            <field name="name">seguimiento salud informe ejecutor</field>
+            <field name="model_id" ref="seguimiento_salud.model_seguimiento_salud_informe" />
+            <field name="groups" eval="[(4, ref('seguimiento_salud.group_seguimiento_salud_ejecutor'))]"/>
+            <field name="domain_force">[('create_uid', '=', user.id)]</field>
+        </record>
+
+        <record id="rule_seguimiento_salud_detalle_informe_ejecutor" model="ir.rule">
+            <field name="name">seguimiento salud detalle de informe ejecutor</field>
+            <field name="model_id" ref="seguimiento_salud.model_informe_detalle" />
+            <field name="groups" eval="[(4, ref('seguimiento_salud.group_seguimiento_salud_ejecutor'))]"/>
+            <field name="domain_force">[('create_uid', '=', user.id)]</field>
+        </record>
+
+        <record id="rule_seguimiento_salud_medico_ejecutor" model="ir.rule">
+            <field name="name">seguimiento salud medico ejecutor</field>
+            <field name="model_id" ref="seguimiento_salud.model_seguimiento_salud_medico" />
+            <field name="groups" eval="[(4, ref('seguimiento_salud.group_seguimiento_salud_ejecutor'))]"/>
+            <field name="domain_force">[('create_uid', '=', user.id)]</field>
+        </record>
+
+        <record id="rule_seguimiento_salud_servicio_sst_ejecutor" model="ir.rule">
+            <field name="name">seguimiento salud servicio sst ejecutor</field>
+            <field name="model_id" ref="seguimiento_salud.model_seguimiento_salud_servicio_sst" />
+            <field name="groups" eval="[(4, ref('seguimiento_salud.group_seguimiento_salud_ejecutor'))]"/>
+            <field name="domain_force">[('create_uid', '=', user.id)]</field>
+        </record>
+
+        <record id="rule_seguimiento_salud_factores_riesgos_psicosociales_ejecutor" model="ir.rule">
+            <field name="name">seguimiento salud factores riesgos psicosociales ejecutor</field>
+            <field name="model_id" ref="seguimiento_salud.model_seguimiento_salud_factores_riesgos_psicosociales" />
+            <field name="groups" eval="[(4, ref('seguimiento_salud.group_seguimiento_salud_ejecutor'))]"/>
+            <field name="domain_force">[('create_uid', '=', user.id)]</field>
+        </record>
+    </data>
+</odoo>

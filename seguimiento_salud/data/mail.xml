@@ -1,0 +1,248 @@
+<odoo noupdate="1">
+    <record id="email_template_seguimiento_salud_informe" model="mail.template">
+        <field name="name">Informe de seguimiento de salud RECIBIDO</field>
+        <field name="model_id" ref="seguimiento_salud.model_seguimiento_salud_informe"/>
+        <field name="subject">Informe de Vigilancia de la Salud de los Trabajadores</field>
+        <field name="email_from">{{ user.email_formatted }}</field>
+        <field name="partner_to">{{ object.entidad_id.partner_id.id }}</field>
+        <field name="description">Add Description</field>
+        <field name="body_html" type="html">
+            <table border="0" cellpadding="0" cellspacing="0" style="padding-top: 16px; background-color: #FFFFFF; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;">
+                <tr>
+                    <td align="center">
+                        <table border="0" cellpadding="0" cellspacing="0" width="590" style="padding: 16px; background-color: #FFFFFF; color: #454748; border-collapse:separate;">
+                            <tbody>
+                                <!-- HEADER -->
+                                <tr>
+                                    <td align="center" style="min-width: 590px;">
+                                        <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                            <tr><td valign="middle">
+                                                <span style="font-size: 10px;">Estimado usuario</span><br/>
+                                                <span style="font-size: 20px; font-weight: bold;">
+                                                    <t t-out="object.entidad_id.name or ''"/>
+                                                </span>
+                                            </td><td valign="middle" align="right">
+                                                <t t-if="object.entidad_id.company_id.logo">
+                                                    <img t-att-src="'data:image/png;base64,%s' % object.entidad_id.company_id.logo.decode('utf-8')"
+                                                        style="padding: 0px; margin: 0px; height: auto; width: 80px;"
+                                                        t-att-alt="object.entidad_id.company_id.name"/>
+                                                </t>
+                                            </td></tr>
+                                            <tr><td colspan="2" style="text-align:center;">
+                                            <hr width="100%" style="background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;"/>
+                                            </td></tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <!-- CONTENT -->
+                                <tr>
+                                    <td align="center" style="min-width: 590px;">
+                                        <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                            <tr><td valign="top" style="font-size: 13px;">
+                                                <div>
+                                                    Mediante la presente el Ministerio de Salud, deja constancia que se RECIBE el Informe de Vigilancia de la Salud de los trabajadores del 2024.<br/><br/>
+                                                    <t t-set="website_url" t-value="object.get_base_url()"/>
+                                                    La URL del sistema es: <b><a t-att-href='website_url' t-out="website_url or ''"/></b><br/>
+                                                    Su usuario es: <b><a t-attf-href="/web/login?login={{ object.entidad_id.login }}" target="_blank" t-out="object.entidad_id.login or ''"/></b><br/><br/>
+                                                    Se adjunta la constancia.<br/><br/>
+                                                    Saludos.
+                                                </div>
+                                            </td></tr>
+                                            <tr><td style="text-align:center;">
+                                            <hr width="100%" style="background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;"/>
+                                            </td></tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <!-- FOOTER -->
+                                <tr>
+                                    <td align="center" style="min-width: 590px;">
+                                        <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; font-size: 11px; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                            <tr><td valign="middle" align="left">
+                                                <t t-out="object.entidad_id.company_id.name or ''">YourCompany</t>
+                                            </td></tr>
+                                            <tr><td valign="middle" align="left" style="opacity: 0.7;">
+                                                <t t-out="object.entidad_id.company_id.phone or ''"/>
+                                                <t t-if="object.entidad_id.company_id.email">
+                                                    | <a t-att-href="'mailto:%s' % object.entidad_id.company_id.email" style="text-decoration:none; color: #454748;" t-out="object.entidad_id.company_id.email or ''"/>
+                                                </t>
+                                                <t t-if="object.entidad_id.company_id.website">
+                                                    | <a t-att-href="'%s' % object.entidad_id.company_id.website" style="text-decoration:none; color: #454748;" t-out="object.entidad_id.company_id.website or ''"/>
+                                                </t>
+                                            </td></tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </field>
+        <field name="report_template" ref="seguimiento_salud.action_report_seguimiento_salud_informe"/>
+        <field name="report_name">Constancia_{{ (object.anio or '') }}</field>
+    </record>
+
+    <record id="email_template_seguimiento_salud_informe_send" model="mail.template">
+        <field name="name">Informe de seguimiento de salud ENVIAR</field>
+        <field name="model_id" ref="seguimiento_salud.model_seguimiento_salud_informe"/>
+        <field name="subject">INFORME TÉCNICO DE VIGILANCIA</field>
+        <field name="email_from">{{ user.email_formatted }}</field>
+        <field name="email_to">mesadepartesdigesa@minsa.gob.pe</field>
+        <field name="description">Add Description</field>
+        <field name="body_html" type="html">
+            <table border="0" cellpadding="0" cellspacing="0" style="padding-top: 16px; background-color: #FFFFFF; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;">
+                <tr>
+                    <td align="center">
+                        <table border="0" cellpadding="0" cellspacing="0" width="590" style="padding: 16px; background-color: #FFFFFF; color: #454748; border-collapse:separate;">
+                            <tbody>
+                                <!-- HEADER -->
+                                <tr>
+                                    <td align="center" style="min-width: 590px;">
+                                        <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                            <tr>
+                                                <td valign="middle">
+                                                    <span style="font-size: 13px;">Buen día;</span><br/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2" style="text-align:center;">
+                                                    <hr width="100%" style="background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;"/>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <!-- CONTENT -->
+                                <tr>
+                                    <td align="center" style="min-width: 590px;">
+                                        <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                            <tr><td valign="top" style="font-size: 13px;">
+                                                <div>
+                                                    Estimados, se remite información solicitada:<br/><br/>
+                                                    AÑO O EJERCICIO: <t t-out="object.anio or ''"/><br/><br/>
+                                                    NOMBRE DE ADMINISTRADO: <t t-out="object.entidad_id.nombre or ''"/><br/><br/>
+                                                    RUC: <t t-out="object.entidad_id.ruc or ''"/><br/><br/>
+                                                    CORREO: <t t-out="object.entidad_id.login or ''"/><br/><br/>
+                                                    Saludos.
+                                                </div>
+                                            </td></tr>
+                                            <tr><td style="text-align:center;">
+                                            <hr width="100%" style="background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;"/>
+                                            </td></tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <!-- FOOTER -->
+                                <tr>
+                                    <td align="center" style="min-width: 590px;">
+                                        <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; font-size: 11px; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                            <tr><td valign="middle" align="left">
+                                                <t t-out="object.entidad_id.company_id.name or ''">YourCompany</t>
+                                            </td></tr>
+                                            <tr><td valign="middle" align="left" style="opacity: 0.7;">
+                                                <t t-out="object.entidad_id.company_id.phone or ''"/>
+                                                <t t-if="object.entidad_id.company_id.email">
+                                                    | <a t-att-href="'mailto:%s' % object.entidad_id.company_id.email" style="text-decoration:none; color: #454748;" t-out="object.entidad_id.company_id.email or ''"/>
+                                                </t>
+                                                <t t-if="object.entidad_id.company_id.website">
+                                                    | <a t-att-href="'%s' % object.entidad_id.company_id.website" style="text-decoration:none; color: #454748;" t-out="object.entidad_id.company_id.website or ''"/>
+                                                </t>
+                                            </td></tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </field>
+    </record>
+
+    <record id="email_template_send_obs_mail" model="mail.template">
+        <field name="name">Subsanar Solicitud de Registro</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="subject">SUBSANAR SOLICITUD DE REGISTRO</field>
+        <field name="email_from">info@minsa.gob.pe</field>
+        <field name="description">Correo enviado a los Usuarios recién registrados</field>
+        <field name="body_html" type="html">
+            <table border="0" cellpadding="0" cellspacing="0" style="padding-top: 16px; background-color: #FFFFFF; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;">
+                <tr>
+                    <td align="center">
+                        <table border="0" cellpadding="0" cellspacing="0" width="590" style="padding: 16px; background-color: #FFFFFF; color: #454748; border-collapse:separate;">
+                            <tbody>
+                                <!-- HEADER -->
+                                <tr>
+                                    <td align="center" style="min-width: 590px;">
+                                        <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                            <tr><td valign="middle">
+                                                <span style="font-size: 10px;">Estimado usuario</span><br/>
+                                                <span style="font-size: 20px; font-weight: bold;">
+                                                    <t t-out="object.nombre or ''"/>
+                                                </span>
+                                            </td><td valign="middle" align="right">
+                                                <t t-if="object.company_id.logo">
+                                                    <img t-att-src="'data:image/png;base64,%s' % object.company_id.logo.decode('utf-8')"
+                                                        style="padding: 0px; margin: 0px; height: auto; width: 80px;"
+                                                        t-att-alt="object.company_id.name"/>
+                                                </t>
+                                            </td></tr>
+                                            <tr><td colspan="2" style="text-align:center;">
+                                            <hr width="100%" style="background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;"/>
+                                            </td></tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <!-- CONTENT -->
+                                <t t-set="obs_body" t-value="ctx.get('obs_body')"/>
+                                <tr>
+                                    <td align="center" style="min-width: 590px;">
+                                        <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                            <tr>
+                                                <td valign="top" style="font-size: 13px;">
+                                                    <div>
+                                                        Mediante la presente, el Ministerio de Salud hace de su conocimiento que su registro presenta las siguientes observaciones:<br/><br/>
+                                                        <span t-out="obs_body"/><br/><br/>
+                                                        <t t-set="website_url" t-value="object.get_base_url()"/>
+                                                        La URL del sistema es: <b><a t-att-href='website_url' t-out="website_url or ''"/></b><br/>
+                                                        Su usuario es: <b><a t-attf-href="/web/login?login={{ object.login }}" target="_blank" t-out="object.login or ''"/></b><br/><br/>
+                                                        Saludos.
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="text-align:center;">
+                                                    <hr width="100%" style="background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;"/>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <!-- FOOTER -->
+                                <tr>
+                                    <td align="center" style="min-width: 590px;">
+                                        <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; font-size: 11px; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                            <tr><td valign="middle" align="left">
+                                                <t t-out="object.company_id.name or ''">YourCompany</t>
+                                            </td></tr>
+                                            <tr><td valign="middle" align="left" style="opacity: 0.7;">
+                                                <t t-out="object.company_id.phone or ''"/>
+                                                <t t-if="object.company_id.email">
+                                                    | <a t-att-href="'mailto:%s' % object.company_id.email" style="text-decoration:none; color: #454748;" t-out="object.company_id.email or ''"/>
+                                                </t>
+                                                <t t-if="object.company_id.website">
+                                                    | <a t-att-href="'%s' % object.company_id.website" style="text-decoration:none; color: #454748;" t-out="object.company_id.website or ''"/>
+                                                </t>
+                                            </td></tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </field>
+    </record>
+</odoo>

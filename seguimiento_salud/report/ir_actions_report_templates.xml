@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_seguimientosalud_informe_constancia">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="object">
+                <div class="article">
+                    <header>
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="text-left">
+                                    <img t-if="object.entidad_id.company_id.logo" t-att-src="image_data_uri(object.entidad_id.company_id.logo)" style="max-height: 80px;" t-att-alt="object.entidad_id.company_id.name"/>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div style="float: right; font-size: 13px;">
+                                    Fecha de impresión: <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y')"/>
+                                </div>
+                            </div>
+                        </div>
+                    </header>
+                    <div class="page">
+                        <h2 class="text-center mt-5">
+                            <u style="text-decoration: none; font-weight:bold; font-family: Arial; border-bottom: 3px solid black;">
+                                CONSTANCIA
+                            </u>
+                        </h2>
+                        <div class="row mt-5" style="margin-left:">
+                            <div class="col-12 text-center" style="font-weight:bold; font-family: Arial;">
+                                Mediante la presente el Ministerio de Salud, deja constancia que ha sido RECIBIDO el informe de Vigilancia de la Salud de los Trabajadores del <span t-esc="object.anio"/>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12 text-center" style="font-weight:bold; font-family: Arial;">
+                                enviado por “<t t-out="object.entidad_id.name or ''"/>”.
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-12 text-center" style="font-weight:bold; font-family: Arial;">
+                                LIMA, <span t-esc="object.recibido_date.day"/> de <span t-esc="object.recibido_date.strftime('%B')"/> del <span t-esc="object.recibido_date.year"/>.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+</odoo>

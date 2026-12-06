@@ -1,0 +1,141 @@
+id,codigo,nombre,tipo
+accidentes_trabajos_01,1,Accidentes Leves,accidentes_trabajos
+accidentes_trabajos_02,2,Accidentes Graves,accidentes_trabajos
+accidentes_trabajos_03,3,Accidentes Mortales,accidentes_trabajos
+prepatologicos_01,1,Alteraciones de la funcion Ventilatoria ( Espirometria),prepatologicos
+prepatologicos_02,2,Alteraciones de la función Electrocardiografica (EKG),prepatologicos
+prepatologicos_03,3,Alteraciones de la función Audiológica (Audiometria),prepatologicos
+prepatologicos_04,4,Alteraciones de la función Optométrica (Optometria),prepatologicos
+prepatologicos_05,5,Alteraciones de la Capacidad Fisica (Musculoesquelética),prepatologicos
+prepatologicos_06,6,Alteraciones del Perfil Lipidico,prepatologicos
+prepatologicos_07,7,Alteraciones de la Glicemia,prepatologicos
+prepatologicos_08,8,Alteraciones en los Estudios por Imágenes Pulmonares,prepatologicos
+prepatologicos_09,9,Alteraciones en los Estudios por Imágenes Radiológicas de Partes Oseas,prepatologicos
+prepatologicos_10,10,Alteraciones del Indice de Masa Corporal (menor a 18.5 o Mayor a 25),prepatologicos
+prepatologicos_11,11,Alteraciones de la Piel y anexos,prepatologicos
+prepatologicos_12,12,Alteraciones de la funcion cognitivas,prepatologicos
+prepatologicos_13,13,Alteraciones de la funcion emocional,prepatologicos
+prepatologicos_14,14,Hallazgos Toxicologicos,prepatologicos
+prepatologicos_15,15,Hallazgos de Biometría Sanguínea,prepatologicos
+prepatologicos_16,16,Alteraciones en la Orina,prepatologicos
+prepatologicos_17,17,Alteraciones de la Presion Arterial,prepatologicos
+prepatologicos_18,18,Otras,prepatologicos
+general_01,1,Enfermedades infecciosas y parasitarias,general
+general_02,2,Neoplasias,general
+general_03,3,"Enfermedades de la sangre y de los organos hematopoyeticos, y ciertos trastornos que afectan el mecanismo de la inmunidad",general
+general_05,5,"Enfermedades endocrinas, nutricionales y metabôlicas",general
+general_06,6,Trastornos mentales y del comportamiento,general
+general_07,7,Enfermedades del sistema nervioso,general
+general_08,8,Enfermedades del ojo y sus anexos,general
+general_09,9,Enfermedades del oido y de la apófisis mastoides,general
+general_10,10,Enfermedades del sistema circulatorio,general
+general_11,11,Enfermedades del sistema respiratorio,general
+general_12,12,Enfermedades del sistema digestivo,general
+general_13,13,Enfermedades de la piel y del tejido subcutáneo,general
+general_14,14,Enfermedades del sistema osteomuscular y del tejido conjuntivo,general
+general_15,15,Enfermedades del sistema genitourinario,general
+general_16,16,Traumatismos y algunas otras de concecuencias de causas externas,general
+general_17,17,Otras patologías y/o secuelas,general
+grupo_1_1,,Aluminio,grupo_1
+grupo_1_2,,Arsénico y sus compuestos,grupo_1
+grupo_1_3,,Berilio (glucinio) y sus compuestos,grupo_1
+grupo_1_4,,Cadmio y sus compuestos,grupo_1
+grupo_1_5,,Cromo y sus compuestos,grupo_1
+grupo_1_6,,Fósforo y sus compuestos,grupo_1
+grupo_1_7,,Manganeso y sus compuestos,grupo_1
+grupo_1_8,,Mercurio y sus compuestos,grupo_1
+grupo_1_9,,Niquel y sus compuestos,grupo_1
+grupo_1_10,,Plomo y sus compuestos,grupo_1
+grupo_1_11,,Talio y sus compuestos,grupo_1
+grupo_1_12,,Vanadio y sus compuestos,grupo_1
+grupo_1_13,,Metaloides,grupo_1
+grupo_1_14,,Halógenos,grupo_1
+grupo_1_15,,Ácidos inorgánicos,grupo_1
+grupo_1_16,,Alcoholes y fenoles,grupo_1
+grupo_1_17,,Aldehídos,grupo_1
+grupo_1_18,,Alifáticos,grupo_1
+grupo_1_19,,Amidas,grupo_1
+grupo_1_20,,Amoniaco,grupo_1
+grupo_1_21,,Aromáticos,grupo_1
+grupo_1_22,,Epóxidos,grupo_1
+grupo_1_23,,Ésteres,grupo_1
+grupo_1_24,,Éteres,grupo_1
+grupo_1_25,,Glicoles,grupo_1
+grupo_1_26,,Isocianatos,grupo_1
+grupo_1_27,,Nitroderivados,grupo_1
+grupo_1_28,,Organoclorados y organofoforados,grupo_1
+grupo_1_29,,Óxidos,grupo_1
+grupo_1_30,,Sulfuros,grupo_1
+grupo_2_1,,Hipoacusia o sordera provocada por el ruido ,grupo_2
+grupo_2_2,,Enfermedades osteoarticulares o angioneuróticas provocadas por vibraciones mecánicas,grupo_2
+grupo_2_3,,Enfermedades provocadas por vibraciones repetidas de transmisión vertical,grupo_2
+grupo_2_4,,Enfermedades provocadas por posturas forzadas y movimientos repetidos en el trabajo,grupo_2
+grupo_2_5,,Enfermedades provocadas por trabajos bajo presión de aire y agua,grupo_2
+grupo_2_6,,Enfermedades provocadas por radiaciones ionizantes,grupo_2
+grupo_2_7,,Enfermedades oftalmológicas por radiaciones ultravioletas,grupo_2
+grupo_2_8,,Enfermedades provocadas por la energía radiante,grupo_2
+grupo_2_9,,Enfermedades provocadas por el frío,grupo_2
+grupo_3_1,,"Virus de Hepatitis B, Hepatitis C, VIH. Otras infracciones víricas por vía parenteral.",grupo_3
+grupo_3_2,,Mycobacterium tuberculosis,grupo_3
+grupo_3_3,,Mycobacterium leprae,grupo_3
+grupo_3_4,,Brucella melitensis y otras,grupo_3
+grupo_3_5,,Bordetella pertussis,grupo_3
+grupo_3_6,,Sarcoptes scabiei,grupo_3
+grupo_3_7,,Bacillus anthracis,grupo_3
+grupo_3_8,,Chlamydia psittaci,grupo_3
+grupo_3_9,,Clostridiun tetani,grupo_3
+grupo_3_10,,Erysipelothrix rhusiopathiae,grupo_3
+grupo_3_11,,Francisella tularensis,grupo_3
+grupo_3_12,,"Helmintos; Platelmintos, Cestodes",grupo_3
+grupo_3_13,,Leptospira interrogans,grupo_3
+grupo_3_14,,Leptospira pomona,grupo_3
+grupo_3_15,,Leptospira icterohemorrhagiae,grupo_3
+grupo_3_16,,Listeria monocytogenes,grupo_3
+grupo_3_17,,Mycobacterium avíum,grupo_3
+grupo_3_18,,Mycobacterium bovis,grupo_3
+grupo_3_19,,Priones,grupo_3
+grupo_3_20,,Pseudomona mallei,grupo_3
+grupo_3_21,,Rhabdovirus,grupo_3
+grupo_3_22,,Toxoplasma gondii,grupo_3
+grupo_3_23,,Plasmodium falciparum,grupo_3
+grupo_3_24,,Entamoeba histolytica,grupo_3
+grupo_3_25,,Tripanosomas,grupo_3
+grupo_3_26,,Flaviviridae,grupo_3
+grupo_3_27,,Borrelia,grupo_3
+grupo_3_28,,Leishmania donovani/trópica,grupo_3
+grupo_3_29,,Leishmani sp,grupo_3
+grupo_3_30,,Micosis: Mohos,grupo_3
+grupo_3_31,,Legionella pneumophila,grupo_3
+grupo_3_32,,SARS-CoV-2,grupo_3
+grupo_4_1,,Polvo de sílice libre,grupo_4
+grupo_4_2,,Polvo de carbón,grupo_4
+grupo_4_3,,Polvos de amianto (asbesto),grupo_4
+grupo_4_4,,Otros polvos de minerales,grupo_4
+grupo_4_5,,"Metales sintetizados, compuestos de carburos metálicos de alto punto de fusión y metales de ligazón de bajo punto de fusión",grupo_4
+grupo_4_6,,Sustancias de alto peso molecular,grupo_4
+grupo_4_7,,Sustancias de bajo peso molecular,grupo_4
+grupo_5_1,,Sustancias de bajo peso molecular po debajo de los 1000 daltons,grupo_5
+grupo_5_2,,Agentes y sustancias de alto peso molecular por encima de los 1000 daltons,grupo_5
+grupo_5_3,,Sustancias fotosensibilizantes exógenas,grupo_5
+grupo_5_4,,Agentes infecciosos,grupo_5
+grupo_6_1,,Amianto,grupo_6
+grupo_6_2,,Aminas aromáticas,grupo_6
+grupo_6_3,,Arsénico y sus compuestos,grupo_6
+grupo_6_4,,Benceno,grupo_6
+grupo_6_5,,Berilio,grupo_6
+grupo_6_6,,Bis-(cloro- metil) éter,grupo_6
+grupo_6_7,,Cadmio,grupo_6
+grupo_6_8,,Cloruro de vinilo monómero,grupo_6
+grupo_6_9,,Cromo VI y compuestos,grupo_6
+grupo_6_10,,"Hidrocarburos aromáticos policíclicos (PAH), productos de destilación del carbón. Destilación de la hulla.",grupo_6
+grupo_6_11,,Níquel y sus compuestos,grupo_6
+grupo_6_12,,Polvo de madera,grupo_6
+grupo_6_13,,Sílice,grupo_6
+grupo_6_14,,Radón,grupo_6
+grupo_6_15,,Radiación ionizante,grupo_6
+emergencia_sanitaria_1,01,COVID 19,emergencia_sanitaria
+emergencia_sanitaria_2,02,Ebola,emergencia_sanitaria
+emergencia_sanitaria_3,03,Dengue,emergencia_sanitaria
+emergencia_sanitaria_4,04,Zika,emergencia_sanitaria
+emergencia_sanitaria_5,05,Chikungunya,emergencia_sanitaria
+emergencia_sanitaria_6,06,Otros de acuerdo a la normatividad vigente de Emergencia Sanitaria,emergencia_sanitaria

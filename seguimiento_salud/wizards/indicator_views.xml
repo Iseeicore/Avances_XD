@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="indicator_wizard_view_form" model="ir.ui.view">
+        <field name="name">indicator.wizard.view.form</field>
+        <field name="model">indicator.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Reporte Incapacidad">
+                <group>
+                    <group>
+                        <field name="period"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_download" string="Descargar" type="object" class="btn-primary"/>
+                    <button string="Cancelar" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="indicator_wizard_action" model="ir.actions.act_window">
+        <field name="name">Reporte Indicadores</field>
+        <field name="res_model">indicator.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+        id="indicator_wizard_menu"
+        name="INDICADORES"
+        action="indicator_wizard_action"
+        parent="menu_seguimiento_salud_reporte"
+        sequence="20"
+        groups="seguimiento_salud.group_seguimiento_salud_digeresa,seguimiento_salud.group_seguimiento_salud_manager,base.group_system"
+    />
+</odoo>

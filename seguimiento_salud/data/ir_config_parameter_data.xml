@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="pidesalud_minsa" model="ir.config_parameter">
+            <field name="key">pidesalud.minsa</field>
+            <field name="value">http://CHANGE_ME_PIDE_URL</field>
+        </record>
+        <record id="medico_minsa" model="ir.config_parameter">
+            <field name="key">medico.minsa</field>
+            <field name="value">http://CHANGE_ME_MEDICO_URL</field>
+        </record>
+        <record id="medico_minsa_usuario" model="ir.config_parameter">
+            <field name="key">medico.minsa.usuario</field>
+            <field name="value">CHANGE_ME_USER</field>
+        </record>
+        <record id="medico_minsa_clave" model="ir.config_parameter">
+            <field name="key">medico.minsa.clave</field>
+            <field name="value">CHANGE_ME_PASSWORD</field>
+        </record>
+        <record id="ruc_api_secret" model="ir.config_parameter">
+            <field name="key">ruc_api_secret</field>
+            <field name="value">CHANGE_ME_SECRET</field>
+        </record>
+        <record id="dominios_correo_nopermitidos" model="ir.config_parameter">
+            <field name="key">dominios_correo_nopermitidos</field>
+            <field name="value">@gmail.com,@outlook.com,@hotmail.com,@live.com,@yahoo.com,@ymail.com,@rocketmail.com,@proton.me,@protonmail.com,@zoho.com,@icloud.com,@aol.com,@gmx.com,@yandex.com,@yandex.ru,@mail.com,@tempmail.com,@dispostable.com,@tutanota.com,@fastmail.com,@runbox.com,@hushmail.com,@zoemail.com,@rediffmail.com,@lycos.com</field>
+        </record>
+        <record id="size_documento_adjunto" model="ir.config_parameter">
+            <field name="key">size_documento_adjunto_megas</field>
+            <field name="value">2</field>
+        </record>
+        <record id="vigilancia_api_consult_url" model="ir.config_parameter">
+            <field name="key">url_consulta_vigilancia</field>
+            <field name="value">http://CHANGE_ME_CONSULTA_URL</field>
+        </record>
+        <record id="vigilancia_api_consult_idApp" model="ir.config_parameter">
+            <field name="key">idApp</field>
+            <field name="value">CHANGE_ME_ID_APP</field>
+        </record>
+        <record id="vigilancia_api_consult_idUsuario" model="ir.config_parameter">
+            <field name="key">idUsuario</field>
+            <field name="value">CHANGE_ME_ID_USUARIO</field>
+        </record>
+        <record id="vigilancia_api_consult_oficina" model="ir.config_parameter">
+            <field name="key">oficina</field>
+            <field name="value">CHANGE_ME_OFICINA</field>
+        </record>
+        <record id="vigilancia_api_consult_renipress" model="ir.config_parameter">
+            <field name="key">renipress</field>
+            <field name="value"></field>
+        </record>
+        <record id="vigilancia_api_consult_tipoSubConsulta" model="ir.config_parameter">
+            <field name="key">tipoSubConsulta</field>
+            <field name="value">12</field>
+        </record>
+        <!-- reCAPTCHA v2 -->
+        <record id="vigilancia_captcha_enabled" model="ir.config_parameter">
+            <field name="key">vcaptcha-enabled</field>
+            <field name="value">1</field>
+        </record>
+        <record id="vigilancia_captcha_sitekey" model="ir.config_parameter">
+            <field name="key">vcaptcha-sitekey</field>
+            <field name="value">captcha-sitekey-value</field>
+        </record>
+        <record id="vigilancia_captcha_secret" model="ir.config_parameter">
+            <field name="key">vcaptcha-secret</field>
+            <field name="value">captcha-secret-value</field>
+        </record>
+    </data>
+</odoo>

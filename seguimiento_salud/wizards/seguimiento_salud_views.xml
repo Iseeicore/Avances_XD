@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+
+
+        <record id="indicador_detalle_sexo_form_view" model="ir.ui.view">
+            <field name="name">indicador.detalle.sexo.form</field>
+            <field name="model">indicador.detalle</field>
+            <field name="arch" type="xml">
+                <form name="indicador_detalle">
+                    <sheet>
+                        <group>
+                            <field name="ciiu" readonly="1"/>
+                            <field name="cant_trab_masc" readonly="1"/>
+                            <field name="cant_trab_fem" readonly="1"/>
+                            <field name="cant_trab_total" readonly="1"/>
+                        </group>
+                        <div>
+                            <table class="table" align="center" style="margin: 0px auto;">
+                                <thead>
+                                    <tr>
+                                        <th style="text-align: center; vertical-align: middle;">/</th>
+                                        <th style="text-align: center; vertical-align: middle;">CANTIDAD</th>
+                                        <th style="text-align: center; vertical-align: middle;">PORCENTAJE</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <b>MASCULINO</b>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="cant_trab_eval_masc" readonly="1"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="porc_trab_eval_masc" readonly="1"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <b>FEMENINO</b>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="cant_trab_eval_fem" readonly="1"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="porc_trab_eval_fem" readonly="1"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <b>TOTAL</b>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="cant_trab_eval_total" readonly="1"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="porc_trab_eval_total" readonly="1"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="indicador_detalle_apto_form_view" model="ir.ui.view">
+            <field name="name">indicador.detalle.apto.form</field>
+            <field name="model">indicador.detalle</field>
+            <field name="arch" type="xml">
+                <form name="indicador_detalle">
+                    <sheet>
+                        <group>
+                            <field name="ciiu" readonly="1"/>
+                            <field name="cant_trab_masc" readonly="1"/>
+                            <field name="cant_trab_fem" readonly="1"/>
+                            <field name="cant_trab_total" readonly="1"/>
+                        </group>
+                        <div>
+                            <table class="table" align="center" style="margin: 0px auto;">
+                                <thead>
+                                    <tr>
+                                        <th style="text-align: center; vertical-align: middle;">/</th>
+                                        <th style="text-align: center; vertical-align: middle;">CANTIDAD</th>
+                                        <th style="text-align: center; vertical-align: middle;">PORCENTAJE</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <b>APTOS</b>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="cant_trab_aptos" readonly="1"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="porc_trab_aptos" readonly="1"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <b>APTOS CON REST</b>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="cant_trab_aptos_con_rest" readonly="1"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="porc_trab_aptos_con_rest" readonly="1"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <b>NO APTOS</b>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="cant_trab_no_aptos" readonly="1"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="porc_trab_no_aptos" readonly="1"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <b>TOTAL</b>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="cant_trab_apt_total" readonly="1"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="porc_trab_apt_total" readonly="1"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="indicador_detalle_emo_form_view" model="ir.ui.view">
+            <field name="name">indicador.detalle.emo.form</field>
+            <field name="model">indicador.detalle</field>
+            <field name="arch" type="xml">
+                <form name="indicador_detalle">
+                    <sheet>
+                        <group>
+                            <field name="ciiu" readonly="1"/>
+                            <field name="cant_trab_masc" readonly="1"/>
+                            <field name="cant_trab_fem" readonly="1"/>
+                            <field name="cant_trab_total" readonly="1"/>
+                        </group>
+                        <div>
+                            <table class="table" align="center" style="margin: 0px auto;">
+                                <thead>
+                                    <tr>
+                                        <th style="text-align: center; vertical-align: middle;">/</th>
+                                        <th style="text-align: center; vertical-align: middle;">CANTIDAD</th>
+                                        <th style="text-align: center; vertical-align: middle;">PORCENTAJE</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <b>INGRESO</b>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="cant_trab_emo_ingreso" readonly="1"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="porc_trab_emo_ingreso" readonly="1"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <b>PERIODICO</b>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="cant_trab_emo_periodico" readonly="1"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="porc_trab_emo_periodico" readonly="1"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <b>RETIRO</b>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="cant_trab_emo_retiro" readonly="1"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="porc_trab_emo_retiro" readonly="1"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <b>TOTAL</b>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="cant_trab_emo_total" readonly="1"/>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <field name="porc_trab_emo_total" readonly="1"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="seguimiento_salud_indicador_form_view" model="ir.ui.view">
+            <field name="name">seguimiento_salud_indicador_form</field>
+            <field name="model">seguimiento.salud.indicador</field>
+            <field name="arch" type="xml">
+                <form string="Indicador">
+                    <sheet>
+                        <group>
+                            <field name="anio"/>
+                        </group>
+                        <notebook>
+                            <page string="Sexo de trabajadores por año">
+                                <field name="detalle_ids" readonly="1" widget="one2many_list" force_save="1" context="{'form_view_ref':'seguimiento_salud.indicador_detalle_sexo_form_view'}">
+                                    <tree editable="bottom">
+                                        <field name="ciiu"/>
+                                        <field name="cant_trab_eval_masc" sum="sum_cant_trab_eval_masc"/>
+                                        <field name="porc_trab_eval_masc" sum="sum_porc_trab_eval_masc"/>
+                                        <field name="cant_trab_eval_fem" sum="sum_cant_trab_eval_fem"/>
+                                        <field name="porc_trab_eval_fem" sum="sum_porc_trab_eval_fem"/>
+                                        <field name="cant_trab_eval_total" sum="sum_cant_trab_eval_total"/>
+                                        <field name="porc_trab_eval_total" sum="sum_porc_trab_eval_total"/>
+                                    </tree>
+                                </field>
+                            </page>
+
+                            <page string="EMOs (Ingreso, Periódico y de retiro)">
+                                <field name="detalle_emo_ids" readonly="1" widget="one2many_list" force_save="1" context="{'form_view_ref':'seguimiento_salud.indicador_detalle_emo_form_view'}">
+                                    <tree editable="bottom">
+                                        <field name="ciiu"/>
+                                        <field name="cant_trab_emo_ingreso" sum="sum_cant_trab_emo_ingreso"/>
+                                        <field name="porc_trab_emo_ingreso" sum="sum_porc_trab_emo_ingreso"/>
+                                        <field name="cant_trab_emo_periodico" sum="sum_cant_trab_emo_periodico"/>
+                                        <field name="porc_trab_emo_periodico" sum="sum_porc_trab_emo_periodico"/>
+                                        <field name="cant_trab_emo_retiro" sum="sum_cant_trab_emo_retiro"/>
+                                        <field name="porc_trab_emo_retiro" sum="sum_porc_trab_emo_retiro"/>
+                                        <field name="cant_trab_emo_total" sum="sum_cant_trab_emo_total"/>
+                                        <field name="porc_trab_emo_total" sum="sum_porc_trab_emo_total"/>
+                                    </tree>
+                                </field>
+                            </page>
+
+                            <page string="Valoración de la aptitud médico ocupacional">
+                                <field name="detalle_aptitud_ids" readonly="1" widget="one2many_list" force_save="1" context="{'form_view_ref':'seguimiento_salud.indicador_detalle_apto_form_view'}">
+                                    <tree editable="bottom">
+                                        <field name="ciiu"/>
+                                        <field name="cant_trab_aptos" sum="sum_cant_trab_aptos"/>
+                                        <field name="porc_trab_aptos" sum="sum_porc_trab_aptos"/>
+                                        <field name="cant_trab_aptos_con_rest" sum="sum_cant_trab_aptos_con_rest"/>
+                                        <field name="porc_trab_aptos_con_rest" sum="sum_porc_trab_aptos_con_rest"/>
+                                        <field name="cant_trab_no_aptos" sum="sum_cant_trab_no_aptos"/>
+                                        <field name="porc_trab_no_aptos" sum="sum_porc_trab_no_aptos"/>
+                                        <field name="cant_trab_apt_total" sum="sum_cant_trab_apt_total"/>
+                                        <field name="porc_trab_apt_total" sum="sum_porc_trab_apt_total"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <footer>
+                        <button name="action_generate" string="Descargar Excel" type="object" />
+                    </footer>
+
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="seguimiento_salud_indicador_action">
+            <field name="name">Indicadores</field>
+            <field name="res_model">seguimiento.salud.indicador</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="view_id" ref="seguimiento_salud_indicador_form_view"/>
+        </record>
+
+        <menuitem
+            id="seguimiento_salud_indicador_menu"
+            name="Indicadores"
+            parent="seguimiento_salud.menu_seguimiento_salud_reporte"
+            action="seguimiento_salud_indicador_action"
+            groups="seguimiento_salud.group_seguimiento_salud_digeresa,seguimiento_salud.group_seguimiento_salud_diresa,seguimiento_salud.group_seguimiento_salud_manager"
+            sequence="2"/>
+
+    </data>
+</odoo>

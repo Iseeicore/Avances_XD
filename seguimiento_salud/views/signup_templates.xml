@@ -1,0 +1,535 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="custom_signup_form" inherit_id="auth_signup.signup">
+        <xpath expr="//button[@type='submit']" position="replace">
+            <button type="submit" class="btn btn-primary" disabled="1">Solicitar Acceso</button>
+        </xpath>
+    </template>
+
+    <template id="custom_signup_fields_form" inherit_id="auth_signup.fields">
+        <xpath expr="//div[hasclass('mb-3', 'field-name')]" position="replace">
+            <input type="hidden" name="name" t-att-value="name" id="name" class="form-control form-control-sm"/>
+        </xpath>
+
+        <xpath expr="//input[@name='login']" position="attributes">
+            <attribute name="type">email</attribute>
+            <attribute name="required">required</attribute>
+            <attribute name="pattern">^[^@\s]+@[^@\s]+\.[^@\s]+$</attribute>
+            <attribute name="title">Ingrese un correo electrónico válido</attribute>
+            <attribute name="placeholder">ejemplo@dominio.com</attribute>
+        </xpath>
+
+        <xpath expr="//div[hasclass('mb-3', 'field-confirm_password')]" position="after">
+            <!--     PopUp Buscar RUC       -->
+            <div class="modal fade o_ruc_search" role="dialog" id="ruc_search_dialog">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title">Buscar RUC</h4>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"/>
+                        </div>
+                        <div class="modal-body">
+                            <label for="ruc">RUC</label>
+                            <div class="mb-3 input-group">
+                                <input type="text" name="myruc" id="myruc" class="form-control form-control-sm" maxlength="11"
+                                    oninput="this.value = this.value.replace(/[^0-9]/g, '')" pattern="^20\d*$" aria-describedby="mybtn_buscar_ruc"
+                                    title="Debe empezar con 20 y contener solo números."/>
+                            </div>
+                            <div id="example1" align="center"/>
+                            <div class="text-center">
+                                <button type="button" id="mybtn_buscar_ruc" class="btn btn-secondary" disabled="1">Buscar</button>
+                            </div>
+                            <div class="mb-3">
+                                <label for="mrazon_social">Nombre</label>
+                                <input type="text" name="mrazon_social" id="mrazon_social" class="form-control form-control-sm" readonly="1"/>
+                                <input id="mnombre" name="mnombre" type="hidden"/>
+                                <input id="mdireccion" name="mdireccion" type="hidden"/>
+                                <input id="mdepartamento_id" name="mdepartamento_id" type="hidden"/>
+                                <input id="mprovincia_id" name="mprovincia_id" type="hidden"/>
+                                <input id="mdistrito_id" name="mdistrito_id" type="hidden"/>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" id="btn_set_ruc" class="btn btn-primary" disabled="1">Usar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <t t-if="request.httprequest.path == '/web/signup'">
+                <label for="ruc">RUC</label>
+                <div class="mb-3 input-group field-ruc">
+                    <input type="text" name="ruc" id="ruc" class="form-control form-control-sm" maxlength="11" required="1"
+                        oninput="this.value = this.value.replace(/[^0-9]/g, '')" pattern="^20\d*$" aria-describedby="btn_buscar_ruc"
+                        title="Debe empezar con 20 y contener solo números." readonly="1"/>
+                    <button type="button" data-bs-toggle="modal" data-bs-target=".o_ruc_search" class="btn btn-secondary">Buscar</button>
+                </div>
+                <div class="mb-3 field-nombre">
+                    <label for="razon_social">Razón Social</label>
+                    <input type="text" name="razon_social" id="razon_social" class="form-control form-control-sm" required="1" readonly="1"/>
+                    <input id="nombre" name="nombre" type="hidden"/>
+                    <input id="direccion" name="direccion" type="hidden"/>
+                    <input id="departamento_id" name="departamento_id" type="hidden"/>
+                    <input id="provincia_id" name="provincia_id" type="hidden"/>
+                    <input id="distrito_id" name="distrito_id" type="hidden"/>
+                </div>
+                <div class="mb-3">
+                    <label for="razon_social">Establecimiento de Salud</label>
+                    <select id="establecimiento_id" name="establecimiento_id" t-attf-class="form-control form-control-sm">
+                        <option value="">- Seleccione -</option>
+                    </select>
+                </div>
+                <div class="mb-3 field-ciiu">
+                    <label for="ciuu">CIIU</label>
+                    <input type="text" name="ciuu" id="ciuu" class="form-control form-control-sm"
+                        oninput="this.value = this.value.replace(/[^0-9]/g, '')" maxlength="5" required="1"/>
+                </div>
+                <div class="mb-3 field-tipo-doc">
+                    <label for="tipo_documento">Tipo documento responsable</label>
+                    <select id="tipo_documento" name="tipo_documento" t-attf-class="form-control form-control-sm" required="1" disabled="1">
+                        <option value="">- Seleccione -</option>
+                        <t t-foreach="tipos_documentos" t-as="tipo">
+                            <option t-att-value="tipo[0]"><t t-esc="tipo[1]"/></option>
+                        </t>
+                    </select>
+                </div>
+                <div class="mb-3 field-nro_documento">
+                    <label for="nro_documento">Número de documento</label>
+                    <input type="text" name="nro_documento" id="nro_documento" class="form-control form-control-sm"
+                        oninput="this.value = this.value.replace(/[^0-9]/g, '')" maxlength="12" pattern="^\d{8,12}$" required="1" disabled="1"/>
+                </div>
+                <div class="mb-3 field-nombre_responsable d-none">
+                    <label for="nombre_responsable">Nombre del responsable</label>
+                    <input type="text" name="nombre_responsable" id="nombre_responsable" class="form-control form-control-sm"
+                        maxlength="250"/>
+                </div>
+                <div class="mb-3 field-adjunto">
+                    <div class="d-md-flex flex-row" style="justify-content: space-between;">
+                        <label for="declaracion_jurada_filename">Declaración Jurada</label>
+                        <a type="button" class="btn btn-info btn-md"
+                           href="/seguimiento_salud/static/src/DECLARACION_JURADA_DE_AUTORIZACION_VST.pdf"
+                           download=""
+                        >Descargar</a>
+                    </div>
+                    <input type="file" id="declaracion_jurada_filename" name="declaracion_jurada_filename"
+                           class="form-control form-control-sm mt8" accept="application/pdf" required="1"/>
+                    <input id="declaracion_jurada_file" name="declaracion_jurada_file" type="hidden"/>
+                    <label class="label label-info text-muted style_label" style="font-size: 8pt;">
+                        Tamaño máximo de archivo: 2MB. Tipo archivo: .pdf
+                    </label>
+                </div>
+                <t t-if="captcha_enabled">
+                    <div id="example2" align="center"/>
+                    <input id="data_recaptcha" name="data_recaptcha" type="hidden"/>
+                </t>
+                <script src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&amp;render=explicit" async="1" defer="defer"/>
+                <script type="text/javascript">
+
+                    var widgetId1;
+                    var widgetId2;
+
+                    var onloadCallback = function() {
+                        // Renders the HTML element with id 'example1' as a reCAPTCHA widget.
+                        // The id of the reCAPTCHA widget is assigned to 'widgetId1'.
+                        widgetId1 = grecaptcha.render('example1', {
+                            'sitekey' : `<t t-esc="captcha_sitekey"/>`,
+                            'callback': 'pondataCallback',
+                            'expired-callback': 'pondataExpiredCallback',
+                        })
+                        widgetId2 = grecaptcha.render('example2', {
+                            'sitekey' : `<t t-esc="captcha_sitekey"/>`,
+                            'size': 'compact',
+                            'callback': 'ondataCallback',
+                            'expired-callback': 'ondataExpiredCallback',
+                        })
+                    }
+
+                    var pondataCallback = function() {
+                        $("#mybtn_buscar_ruc").prop("disabled", false)
+                    }
+                    var pondataExpiredCallback = function() {
+                        console.log('reCaptcha expirado!!!')
+                        $("#mybtn_buscar_ruc").prop("disabled", true)
+                    }
+
+                    var ondataCallback = function() {
+                        document.getElementById("data_recaptcha").value = grecaptcha.getResponse(widgetId2)
+                        $("button[type='submit']").prop("disabled", false)
+                    }
+                    var ondataExpiredCallback = function() {
+                        console.log('reCaptcha expirado!!!')
+                        $("button[type='submit']").prop("disabled", true)
+                    }
+
+                    document.addEventListener('DOMContentLoaded', function() {
+
+                        const mybtn_buscar_ruc = document.getElementById('mybtn_buscar_ruc')
+                        const btn_set_ruc = document.getElementById('btn_set_ruc')
+                        const myrucInput = document.getElementById('myruc')
+                        const pError = document.getElementById('pError')
+
+                        const declaracion_jurada_filename = document.getElementById('declaracion_jurada_filename')
+                        const declaracion_jurada_file = document.getElementById('declaracion_jurada_file')
+                        const tipo_documento = document.getElementById('tipo_documento')
+                        const nro_documento = document.getElementById('nro_documento')
+                        const nombre_responsable = document.getElementById('nombre_responsable')
+                        const btn_buscar_ruc = document.getElementById('btn_buscar_ruc')
+                        const rucInput = document.getElementById('ruc')
+
+                        const mrazon_social = document.getElementById('mrazon_social')
+                        const mnombre = document.getElementById('mnombre')
+                        const mdireccion = document.getElementById('mdireccion')
+                        const mdepartamento_id = document.getElementById('mdepartamento_id')
+                        const mprovincia_id = document.getElementById('mprovincia_id')
+                        const mdistrito_id = document.getElementById('mdistrito_id')
+
+                        const razon_social = document.getElementById('razon_social')
+                        const nombre = document.getElementById('nombre')
+                        const direccion = document.getElementById('direccion')
+                        const departamento_id = document.getElementById('departamento_id')
+                        const provincia_id = document.getElementById('provincia_id')
+                        const distrito_id = document.getElementById('distrito_id')
+                        const ciuu = document.getElementById('ciuu')
+                        const passwordInput = document.getElementById('password');
+                        const confirmPasswordInput = document.getElementById('confirm_password');
+                        const submitButton = document.querySelector('button[type="submit"]');
+
+                        mybtn_buscar_ruc.addEventListener("click", async function() {
+                            let ruc = myrucInput.value
+                            let token = grecaptcha.getResponse(widgetId1)
+                            if (ruc.length !== 11) {
+                                alert("Ingrese un RUC válido de 11 dígitos.")
+                                return;
+                            }
+                            if (!ruc.startsWith('20')) {
+                                alert("Ingrese un RUC que empiece con 20.")
+                                return;
+                            }
+
+                            // Al buscar reiniciar el captcha
+                            grecaptcha.reset(widgetId1)
+
+                            $.ajax({
+                                type: 'POST',
+                                dataType: 'json',
+                                url: '/api/buscar_ruc',
+                                contentType: 'application/json; charset=utf-8',
+                                data: JSON.stringify({
+                                    'jsonrpc': '2.0',
+                                    'method': "call",
+                                    'params': {
+                                        "ruc": ruc,
+                                        "token": token
+                                    }
+                                }),
+                                success: function (data) {
+                                    $("#diresa_id").empty()
+                                    if ('result' in data) {
+                                        if ('error' in data.result) {
+                                            alert(data.result['error'])
+                                            return
+                                        }else{
+                                            mrazon_social.value = data.result['nombre']
+                                            mnombre.value = data.result['nombre']
+                                            mdireccion.value = data.result['direccion']
+                                            mdepartamento_id.value = data.result['departamento_id']
+                                            mprovincia_id.value = data.result['provincia_id']
+                                            mdistrito_id.value = data.result['distrito_id']
+
+                                            var diresas_ids = data.result['diresa_ids']
+                                            var option = '<option value="">- Seleccione -</option>';
+                                            diresas_ids.forEach(diresa_id => {
+                                                option += `<option value="` + diresa_id[0] + `">` + diresa_id[1] + `</option>`;
+                                            })
+                                            $('#diresa_id').append(option);
+
+                                            var establecimientos = data.result['establecimientos']
+                                            var option_est = '';
+                                            establecimientos.forEach(est => {
+                                                option_est += `<option value="` + est.id + `">` + est.codigo_eess + ` - ` + est.nombre + `</option>`;
+                                            })
+                                            $('#establecimiento_id').append(option_est);
+                                            if (establecimientos.length > 0) {
+                                                $("#establecimiento_id").prop("required", true);
+                                            }
+                                            $('#ciuu').val(data.result['ciiu']);
+
+                                            $("#btn_set_ruc").prop("disabled", false)
+                                        }
+                                    }
+                                },
+                            })
+                        })
+
+                        btn_set_ruc.addEventListener("click", async function() {
+                            rucInput.value = myrucInput.value
+                            razon_social.value = mrazon_social.value
+                            nombre.value = mnombre.value
+                            direccion.value = mdireccion.value
+                            departamento_id.value = mdepartamento_id.value
+                            provincia_id.value = mprovincia_id.value
+                            distrito_id.value = mdistrito_id.value
+
+                            myrucInput.value = ""
+                            mrazon_social.value = ""
+                            mnombre.value = ""
+                            mdireccion.value = ""
+                            mdepartamento_id.value = ""
+                            mprovincia_id.value = ""
+                            mdistrito_id.value = ""
+
+                            $(".btn-close").click()
+                        })
+
+                        submitButton.addEventListener("click", async function() {
+                            if ($("#example2").length) {
+                                var recaptcha = grecaptcha.getResponse(widgetId2)
+                                if (recaptcha === "") {
+                                    event.preventDefault();
+                                    document.getElementById('err').innerHTML="Please verify Captcha";
+                                }
+                                else{
+                                    return true;
+                                }
+                            } else{
+                                return true;
+                            }
+                        });
+
+                        function validatePasswords() {
+                            if (passwordInput.value.length > 0 &amp;&amp; confirmPasswordInput.value.length > 0) {
+                                if (passwordInput.value !== confirmPasswordInput.value) {
+                                    confirmPasswordInput.setCustomValidity("Las contraseñas no coinciden.");
+                                    ciuu.disabled = true;
+                                    declaracion_jurada_filename.disabled = true;
+                                } else {
+                                    $("#btn_buscar_ruc").prop("disabled", false)
+                                    $("#tipo_documento").prop("disabled", false)
+                                    $("#nro_documento").prop("disabled", false)
+                                    confirmPasswordInput.setCustomValidity('');
+                                    ciuu.disabled = false;
+                                    declaracion_jurada_filename.disabled = false;
+                                    if (!$("#example2").length) {
+                                        $("button[type='submit']").prop("disabled", false)
+                                    }
+                                }
+                            }
+                        }
+                        confirmPasswordInput.addEventListener('blur', validatePasswords);
+                        passwordInput.addEventListener('blur', validatePasswords);
+
+                        declaracion_jurada_filename.addEventListener('change', function(e) {
+                            const file = e.target.files[0];
+                            if (!file.name.endsWith(".pdf")) {
+                                declaracion_jurada_filename.value = ""
+                                declaracion_jurada_file.value = ""
+                                alert("Solo se permiten archivos .pdf")
+                            } else if (file.size > 2097152) {
+                                declaracion_jurada_filename.value = ""
+                                declaracion_jurada_file.value = ""
+                                alert("El archivo pesa más de 2MB!")
+                            } else {
+                                const reader = new FileReader();
+                                reader.onloadend = () => {
+                                    const base64String = reader.result
+                                        .replace('data:', '')
+                                        .replace(/^.+,/, '');
+                                    declaracion_jurada_file.value = base64String
+                                };
+                                reader.readAsDataURL(file);
+                            }
+                        });
+
+                        tipo_documento.addEventListener('change', function() {
+                            const $nroDocumento = $(nro_documento);
+                            const $fieldNombreResponsable = $(".field-nombre_responsable");
+                            const $nombreResponsable = $(nombre_responsable);
+
+                            $nroDocumento.prop('maxlength', 8).val('');
+                            $fieldNombreResponsable.addClass("d-none");
+                            $nombreResponsable.prop("required", false);
+
+                            if (tipo_documento.value == 2) {
+                                $nroDocumento.prop('maxlength', 12);
+                                $fieldNombreResponsable.removeClass("d-none");
+                                $nombreResponsable.prop("required", true);
+                            }
+                        });
+
+                    });
+                </script>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="seguimiento_salud.update" name="Update User Record">
+        <t t-call="web.frontend_layout">
+            <t t-set="html_data" t-value="{'style': 'height: 100%;'}"/>
+            <t t-set="body_classname" t-value="'bg-100'"/>
+            <t t-set="no_header" t-value="True"/>
+            <t t-set="no_footer" t-value="True"/>
+
+            <div class="container py-5">
+                <div t-if="message" class="oe_login_form clearfix">
+                    <p class="alert alert-success" t-if="message" role="status">
+                        <t t-esc="message"/>
+                    </p>
+                    <a href="/web/login" class="btn btn-link btn-sm float-start" role="button">Regresar al Login</a>
+                </div>
+                <div t-attf-class="card border-0 mx-auto bg-100 {{login_card_classes}} o_database_list" style="max-width: 300px;">
+                    <div class="card-body">
+                        <div t-attf-class="text-center pb-3 border-bottom {{'mb-3' if form_small else 'mb-4'}}">
+                            <img t-attf-src="/web/binary/company_logo{{ '?dbname='+db if db else '' }}" alt="Logo" style="max-height:120px; max-width: 100%; width:auto"/>
+                        </div>
+                        <h2 class="text-center">Actualice su Información</h2>
+                        <form role="form" method="post">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <script src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&amp;render=explicit" async="1" defer="defer"/>
+                            <script type="text/javascript">
+                                var widgetId1
+
+                                var onloadCallback = function() {
+                                    // Renders the HTML element with id 'recaptcha' as a reCAPTCHA widget.
+                                    // The id of the reCAPTCHA widget is assigned to 'widgetId1'.
+                                    widgetId1 = grecaptcha.render('recaptcha', {
+                                        'sitekey' : `<t t-esc="captcha_sitekey"/>`,
+                                        'callback': 'ondataCallback',
+                                        'expired-callback': 'ondataExpiredCallback',
+                                    })
+                                }
+
+                                var ondataCallback = function() {
+                                    document.getElementById("data_recaptcha").value = grecaptcha.getResponse(widgetId1)
+                                    $("button[type='submit']").prop("disabled", false)
+                                }
+
+                                var ondataExpiredCallback = function() {
+                                    console.log('reCaptcha expirado!!!')
+                                    $("button[type='submit']").prop("disabled", true)
+                                }
+
+                                document.addEventListener('DOMContentLoaded', function() {
+                                    const tipo_documento = document.getElementById('tipo_documento')
+                                    const declaracion_jurada_filename = document.getElementById('declaracion_jurada_filename')
+                                    const declaracion_jurada_file = document.getElementById('declaracion_jurada_file')
+                                    const submitButton = document.querySelector('button[type="submit"]');
+
+                                    declaracion_jurada_filename.addEventListener('change', function(e) {
+                                        const file = e.target.files[0];
+                                        if (!file.name.endsWith(".pdf")) {
+                                            declaracion_jurada_filename.value = ""
+                                            declaracion_jurada_file.value = ""
+                                            alert("Solo se permiten archivos .pdf")
+                                        } else if (file.size > 2097152) {
+                                            declaracion_jurada_filename.value = ""
+                                            declaracion_jurada_file.value = ""
+                                            alert("El archivo pesa más de 2MB!")
+                                        } else {
+                                            const reader = new FileReader();
+                                            reader.onloadend = () => {
+                                                const base64String = reader.result
+                                                    .replace('data:', '')
+                                                    .replace(/^.+,/, '');
+                                                declaracion_jurada_file.value = base64String
+                                            };
+                                            reader.readAsDataURL(file);
+                                        }
+                                    })
+
+                                    tipo_documento.addEventListener('change', function() {
+                                        const $nroDocumento = $(nro_documento);
+                                        const $fieldNombreResponsable = $(".field-nombre_responsable");
+                                        const $nombreResponsable = $(nombre_responsable);
+
+                                        $nroDocumento.prop('maxlength', 8).val('');
+                                        $fieldNombreResponsable.addClass("d-none");
+                                        $nombreResponsable.prop("required", false);
+
+                                        if (tipo_documento.value == 2) {
+                                            $nroDocumento.prop('maxlength', 12);
+                                            $fieldNombreResponsable.removeClass("d-none");
+                                            $nombreResponsable.prop("required", true);
+                                        }
+                                    })
+
+                                    submitButton.addEventListener("click", async function() {
+                                        if ($("#recaptcha").length) {
+                                            var recaptcha = grecaptcha.getResponse(widgetId1)
+                                            if (recaptcha === "") {
+                                                event.preventDefault();
+                                                document.getElementById('err').innerHTML="Please verify Captcha";
+                                            }
+                                            else{
+                                                return true;
+                                            }
+                                        } else{
+                                            return true;
+                                        }
+                                    })
+
+                                })
+                            </script>
+
+                            <div class="mb-3 field-login">
+                                <label for="login">Correo Electrónico</label>
+                                <input type="text" name="login" t-att-value="login" id="login" class="form-control form-control-sm" autofocus="autofocus"
+                                    autocapitalize="off" required="required" readonly="1"/>
+                            </div>
+
+                            <div class="mb-3 field-ciiu">
+                                <label for="ciuu">CIIU</label>
+                                <input type="text" name="ciuu" t-att-value="ciuu" id="ciuu" class="form-control form-control-sm"
+                                    oninput="this.value = this.value.replace(/[^0-9]/g, '')" maxlength="5" required="1"/>
+                            </div>
+                            <div class="mb-3 field-tipo-doc">
+                                <label for="tipo_documento">Tipo documento responsable</label>
+                                <select id="tipo_documento" name="tipo_documento" class="form-control form-control-sm" required="1">
+                                    <option value="">- Seleccione -</option>
+                                    <t t-foreach="tipos_documentos" t-as="tipo">
+                                        <option t-att-value="tipo[0]"><t t-esc="tipo[1]"/></option>
+                                    </t>
+                                </select>
+                            </div>
+                            <div class="mb-3 field-nro_documento">
+                                <label for="nro_documento">Número de documento</label>
+                                <input type="text" name="nro_documento" id="nro_documento" class="form-control form-control-sm"
+                                    oninput="this.value = this.value.replace(/[^0-9]/g, '')" maxlength="12" pattern="^\d{8,12}$" required="1"/>
+                            </div>
+                            <div class="mb-3 field-nombre_responsable d-none">
+                                <label for="nombre_responsable">Nombre del responsable</label>
+                                <input type="text" name="nombre_responsable" id="nombre_responsable" class="form-control form-control-sm"
+                                    maxlength="250"/>
+                            </div>
+                            <div class="mb-3 field-adjunto">
+                                <div class="d-md-flex flex-row" style="justify-content: space-between;">
+                                    <label for="declaracion_jurada_filename">Declaración Jurada</label>
+                                    <a type="button" class="btn btn-info btn-md"
+                                       href="/seguimiento_salud/static/src/DECLARACION_JURADA_DE_AUTORIZACION_VST.pdf"
+                                       download=""
+                                    >Descargar</a>
+                                </div>
+                                <input type="file" id="declaracion_jurada_filename" name="declaracion_jurada_filename"
+                                       class="form-control form-control-sm mt8" accept="application/pdf" required="1"/>
+                                <input id="declaracion_jurada_file" name="declaracion_jurada_file" type="hidden"/>
+                                <label class="label label-info text-muted style_label" style="font-size: 8pt;">
+                                    Tamaño máximo de archivo: 2MB. Tipo archivo: .pdf
+                                </label>
+                            </div>
+
+                            <t t-if="captcha_enabled">
+                                <div id="recaptcha" align="center"/>
+                                <input id="data_recaptcha" name="data_recaptcha" type="hidden"/>
+                            </t>
+
+                            <p class="alert alert-danger" t-if="error" role="alert">
+                                <t t-esc="error"/>
+                            </p>
+                            <div class="text-center d-grid pt-3">
+                                <button type="submit" class="btn btn-primary" disabled="1">Guardar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

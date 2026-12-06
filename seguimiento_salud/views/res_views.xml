@@ -1,0 +1,102 @@
+<?xml version="1.0"?>
+<odoo>
+    <record model="ir.ui.view" id="view_users_tree">
+        <field name="name">seguimiento.salud.entidad.tree</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='lang']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='lang']" position="after">
+                <field name="seguimiento_rol"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_users_tree_vigilancia">
+        <field name="name">res.user.tree.vigilancia</field>
+        <field name="model">res.users</field>
+        <field name="arch" type="xml">
+            <tree expand="1">
+                <field name="ruc"/>
+                <field name="nombre"/>
+                <field name="establecimiento_id"/>
+                <field name="ciuu"/>
+                <field name="actividad_economica_ciiu"/>
+                <field name="tipo_documento"/>
+                <field name="nro_documento"/>
+                <field name="nombre_responsable"/>
+                <field name="declaracion_jurada_file" widget="binary" filename="declaracion_jurada_filename" readonly="1"/>
+                <field name="declaracion_jurada_filename" invisible="1"/>
+                <field name="create_date" string="Fecha Solicitud"/>
+                <field name="update_date"/>
+                <button type="object"
+                        string="Aprobar"
+                        class="btn btn-dark"
+                        name="set_approved"/>
+                <field name="obs_date"/>
+                <button name="action_send_obs_mail" type="object" string="Observar" class="text-warning" icon="fa-paper-plane"/>
+            </tree>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="seguimiento_salud_entidad_form_view">
+        <field name="name">seguimiento.salud.entidad.form</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='tz']" position="before">
+                <field name="diresa_id" options="{'no_create': True, 'no_open': True}"/>
+                <field name="establecimiento_id" options="{'no_create': True, 'no_open': True}"/>
+                <field name="ejecutor_salud"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Lugar de trabajo">
+                    <group>
+                        <group>
+                            <field name="ruc"/>
+                            <field name="ciuu"/>
+                            <field name="actividad_economica_ciiu"/>
+                            <field name="tipo_documento"/>
+                            <field name="nro_documento"/>
+                            <field name="nombre_responsable"/>
+                        </group>
+                        <group>
+                            <field name="nombre"/>
+                            <field name="departamento_id"/>
+                            <field name="provincia_id"/>
+                            <field name="distrito_id"/>
+                            <field name="direccion"/>
+                            <field name="declaracion_jurada_file" widget="binary" filename="declaracion_jurada_filename" readonly="1"/>
+                            <field name="declaracion_jurada_filename" invisible="1"/>
+                            <field name="approved"/>
+                        </group>
+                    </group>
+                    <separator string="Responsables"/>
+                    <div>
+                        <field name="historico_medico_ids">
+                            <tree editable="bottom">
+                                <field name="medico_id"/>
+                                <field name="anio"/>
+                            </tree>
+                        </field>
+                    </div>
+
+                    <separator string="Informes"/>
+                    <div>
+                        <field name="informe_ids"/>
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="res_users_vigilancia_action" model="ir.actions.act_window">
+        <field name="name">Lista de usuarios</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">res.users</field>
+        <field name="view_mode">tree</field>
+        <field name="domain">[('approved', '=', False), ('ruc', '!=', False)]</field>
+    </record>
+</odoo>

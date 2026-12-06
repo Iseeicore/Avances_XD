@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="seguimiento_salud.login" inherit_id="auth_signup.login">
+        <xpath expr="//t[@t-if='debug']" position="replace"/>
+    </template>
+    <template id="seguimiento_salud.login_layout" inherit_id="web.login_layout">
+        <xpath expr="//div[@t-if='not disable_footer']" position="replace"/>
+    </template>
+</odoo>

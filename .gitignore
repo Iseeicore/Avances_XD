@@ -1,0 +1,7 @@
+.DS_Store
+# compiled python files
+*.py[co]
+__pycache__/
+# setup.py egg_info
+*.egg-info
+.idea

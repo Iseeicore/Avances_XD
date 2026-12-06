@@ -1,0 +1,21 @@
+variables:
+  ANSIBLE_STDOUT_CALLBACK: yaml
+  ANSIBLE_FORCE_COLOR: 'true'
+
+deploy desarrollo:
+  stage: deploy
+  image: registry.minsa.gob.pe/oidt/images/ansible:2.15
+  script:
+    - cd /playbooks/k8s
+    - ansible-playbook dvigilancia-salud.yml -v
+  only:
+    - develop
+
+deploy calidad:
+  stage: deploy
+  image: registry.minsa.gob.pe/oidt/images/ansible:2.15
+  script:
+    - cd /playbooks/k8s
+    - ansible-playbook qvigilancia-salud.yml -v
+  only:
+    - /^release/*/
