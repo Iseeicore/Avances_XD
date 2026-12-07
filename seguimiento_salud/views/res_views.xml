@@ -97,15 +97,16 @@
     <record id="view_users_search_vigilancia" model="ir.ui.view">
         <field name="name">res.users.search.vigilancia</field>
         <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_search"/>
+        <field name="mode">primary</field>
         <field name="arch" type="xml">
-            <search>
+            <xpath expr="//search" position="inside">
                 <field name="ruc"/>
                 <field name="nombre"/>
-                <group>
-                    <filter name="pendientes" string="Pendientes" domain="[('approved','=',False)]"/>
-                    <filter name="aprobados" string="Aprobados" domain="[('approved','=',True)]"/>
-                </group>
-            </search>
+                <separator/>
+                <filter name="pendientes" string="Pendientes" domain="[('approved','=',False)]"/>
+                <filter name="aprobados" string="Aprobados" domain="[('approved','=',True)]"/>
+            </xpath>
         </field>
     </record>
 
@@ -114,6 +115,7 @@
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">res.users</field>
         <field name="view_mode">tree</field>
+        <field name="view_id" ref="view_users_tree_vigilancia"/>
         <field name="domain">[('ruc', '!=', False)]</field>
         <field name="search_view_id" ref="view_users_search_vigilancia"/>
         <field name="context">{'search_default_pendientes': 1}</field>
