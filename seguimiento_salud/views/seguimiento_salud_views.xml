@@ -1163,7 +1163,7 @@
     <menuitem id="reporte_demograficas_epidemiologicas_menu" name="DEMOGRÁFICAS Y EPIDEMIOLÓGICAS" action="seguimiento_salud_informe_view_action" parent="menu_seguimiento_salud_reporte" sequence="30"
         groups="seguimiento_salud.group_seguimiento_salud_manager,base.group_system"/>
     <menuitem id="menu_seguimiento_salud_data" name="CATÁLOGO" parent="menu_seguimiento_salud" action="seguimiento_salud.seguimiento_salud_data_action" sequence="7" groups="seguimiento_salud.group_seguimiento_salud_manager"/>
-    <menuitem id="res_users_vigilancia_menu" name="LISTA DE USUARIOS PENDIENTES" parent="menu_seguimiento_salud" groups="seguimiento_salud.group_seguimiento_salud_manager,seguimiento_salud.group_seguimiento_salud_diresa" action="res_users_vigilancia_action" sequence="8"/>
+    <menuitem id="res_users_vigilancia_menu" name="LISTA DE USUARIOS" parent="menu_seguimiento_salud" groups="seguimiento_salud.group_seguimiento_salud_manager,seguimiento_salud.group_seguimiento_salud_diresa" action="res_users_vigilancia_action" sequence="8"/>
 
     <!-- CONFIGURATION -->
     <menuitem

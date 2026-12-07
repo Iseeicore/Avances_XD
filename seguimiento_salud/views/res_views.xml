@@ -31,12 +31,14 @@
                 <field name="declaracion_jurada_filename" invisible="1"/>
                 <field name="create_date" string="Fecha Solicitud"/>
                 <field name="update_date"/>
+                <field name="approved"/>
                 <button type="object"
                         string="Aprobar"
                         class="btn btn-dark"
-                        name="set_approved"/>
+                        name="set_approved"
+                        attrs="{'invisible': [('approved', '=', True)]}"/>
                 <field name="obs_date"/>
-                <button name="action_send_obs_mail" type="object" string="Observar" class="text-warning" icon="fa-paper-plane"/>
+                <button name="action_send_obs_mail" type="object" string="Observar" class="text-warning" icon="fa-paper-plane" attrs="{'invisible': [('approved', '=', True)]}"/>
             </tree>
         </field>
     </record>
@@ -92,11 +94,30 @@
         </field>
     </record>
 
+    <record id="view_users_search_vigilancia" model="ir.ui.view">
+        <field name="name">res.users.search.vigilancia</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_search"/>
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="ruc"/>
+                <field name="nombre"/>
+                <separator/>
+                <filter name="pendientes" string="Pendientes" domain="[('approved','=',False)]"/>
+                <filter name="aprobados" string="Aprobados" domain="[('approved','=',True)]"/>
+            </xpath>
+        </field>
+    </record>
+
     <record id="res_users_vigilancia_action" model="ir.actions.act_window">
         <field name="name">Lista de usuarios</field>
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">res.users</field>
         <field name="view_mode">tree</field>
-        <field name="domain">[('approved', '=', False), ('ruc', '!=', False)]</field>
+        <field name="view_id" ref="view_users_tree_vigilancia"/>
+        <field name="domain">[('ruc', '!=', False)]</field>
+        <field name="search_view_id" ref="view_users_search_vigilancia"/>
+        <field name="context">{'search_default_pendientes': 1}</field>
     </record>
 </odoo>
