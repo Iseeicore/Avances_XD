@@ -707,6 +707,7 @@
         <field name="arch" type="xml">
             <form string="Informe" name="form">
                 <header>
+                    <button name="action_importar_excel" string="Importar Excel" type="object" states="pendiente,observado" groups="seguimiento_salud.group_seguimiento_salud_ejecutor"/>
                     <button name="accion_enviar" string="Enviar" type="object" states="pendiente,observado" groups="seguimiento_salud.group_seguimiento_salud_ejecutor,seguimiento_salud.group_seguimiento_salud_manager" confirm="La información registrada será enviada al Ministerio de Salud, RECUERDE QUE ESTA ACCIÓN ES IRREVERSIBLE. ¿Está seguro que desea continuar?"/>
                     <button name="accion_observar" string="Observar" type="object" attrs="{'invisible': [('mostrar_botones_diresa', '=', False)]}"/>
                     <button name="action_pendiente" string="Devolver" type="object" attrs="{'invisible': [('state', '!=', 'recibido')]}" groups="seguimiento_salud.group_seguimiento_salud_manager" confirm="Usted está a punto de devolver EL INFORME DE SALUD OCUPACIONAL ¿Está seguro?"/>
@@ -728,6 +729,16 @@
                                 icon="fa-file-excel-o">
                             <div class="o_stat_info">
                                 <span>Descargar Excel</span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button"
+                                type="object"
+                                name="action_descargar_plantilla"
+                                groups="seguimiento_salud.group_seguimiento_salud_ejecutor"
+                                attrs="{'invisible': [('state', 'not in', ['pendiente', 'observado'])]}"
+                                icon="fa-file-excel-o">
+                            <div class="o_stat_info">
+                                <span>Descargar plantilla</span>
                             </div>
                         </button>
                     </div>

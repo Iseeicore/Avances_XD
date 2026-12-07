@@ -1127,3 +1127,22 @@ class SeguimientoSaludInforme(models.Model):
             "url": f"/seguimiento/salud/informe/excel/{self.id}",
             "target": "self",
         }
+
+    def action_descargar_plantilla(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_url",
+            "url": f"/seguimiento/salud/informe/plantilla/{self.id}",
+            "target": "self",
+        }
+
+    def action_importar_excel(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": "Importar informe Excel",
+            "res_model": "informe.import.wizard",
+            "views": [(self.env.ref('seguimiento_salud.informe_import_wizard_view_form').id, 'form')],
+            "target": "new",
+            "context": {'default_informe_id': self.id},
+        }

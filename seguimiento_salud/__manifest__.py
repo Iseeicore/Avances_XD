@@ -25,6 +25,7 @@
         "views/signup_templates.xml",
         "wizards/indicator_views.xml",
         "wizards/user_obs_views.xml",
+        "wizards/informe_import_views.xml",
     ],
     "license": "AGPL-3",
     "installable": True,
